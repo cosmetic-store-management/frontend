@@ -33,7 +33,7 @@ import { formatCurrency, formatDate } from "@/lib/utils";
 import { PageHeader } from "../components/common/PageHeader";
 import { toast } from "@/lib/toast";
 import { FlashSaleEditor } from "../components/flash-sale/FlashSaleEditor";
-import type { FlashSaleFormData } from "../schemas/flash-sale.schema";
+import type { FlashSaleFormData } from "../types/flash-sale.schema";
 import DeleteModal from "@/components/ui/delete-modal";
 
 interface FlashSaleItem {

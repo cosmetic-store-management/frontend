@@ -46,7 +46,7 @@ import DeleteModal from "@/components/ui/delete-modal";
 import { Pagination } from "@/components/ui/pagination";
 import { toast } from "@/lib/toast";
 import { useSuppliers, useCreateSupplier, useUpdateSupplier, useDeleteSupplier } from "../hooks/useInventory";
-import { supplierSchema, type SupplierFormData } from "../schemas/supplier.schema";
+import { supplierSchema, type SupplierFormData } from "../types/supplier.schema";
 import type { Supplier } from "../services/inventory.service";
 import { SupplierDetailModal } from "../components/suppliers/SupplierDetailModal";
 

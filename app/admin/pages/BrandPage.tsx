@@ -58,6 +58,7 @@ import { toast } from "@/lib/toast";
 import { formatCurrency } from "@/lib/utils";
 import { BaseCrudModal } from "@/components/ui/base-crud-modal";
 import { PageHeader } from "../components/common/PageHeader";
+import { BrandDetailDialog } from "../components/brands/BrandDetailDialog";
 import {
   useBrands,
   useCreateBrand,
@@ -67,7 +68,7 @@ import {
 } from "../hooks/useBrand";
 import { useSuppliers, useCreateSupplier } from "../hooks/useInventory";
 import type { Brand } from "@/admin/services/brand.service";
-import { brandSchema, type BrandFormData } from "../schemas/brand.schema";
+import { brandSchema, type BrandFormData } from "../types/brand.schema";
 
 const EMPTY_FORM: BrandFormData = {
   name: "",
@@ -905,146 +906,10 @@ export function BrandPage() {
         onConfirm={confirmDelete}
       />
 
-      {/* Brand Details Dialog */}
-      <Dialog open={!!viewingDetails} onOpenChange={(open) => !open && setViewingDetails(null)}>
-        <DialogContent className="max-w-4xl w-[95vw] max-h-[90vh] flex flex-col p-0 gap-0 overflow-hidden sm:rounded-sm bg-surface shadow-ui-card border-border">
-          <DialogHeader className="px-6 py-4 border-b border-border bg-surface shrink-0">
-            <DialogTitle className="text-xl font-bold text-ink pr-6">
-              Brand Details
-            </DialogTitle>
-          </DialogHeader>
-
-          {viewingDetails && (
-            <>
-              <div className="flex flex-col md:flex-row flex-1 overflow-hidden">
-                {/* Left Column: Logo Image & Stats */}
-                <div className="md:w-[35%] border-r border-border bg-surface-soft/20 p-6 shrink-0 flex flex-col items-center justify-center text-center gap-4">
-                  <div className="w-28 h-28 rounded-md border border-border overflow-hidden bg-white flex items-center justify-center shadow-sm">
-                    <img
-                      src={viewingDetails.imageUrl || "https://placehold.co/80x80?text=Logo"}
-                      alt={viewingDetails.name}
-                      className="max-w-full max-h-full object-contain p-2"
-                    />
-                  </div>
-                  <div className="space-y-1">
-                    <h3 className="text-lg font-bold text-ink">{viewingDetails.name}</h3>
-                    <p className="font-mono text-xs text-ink-muted/80">{viewingDetails.slug}</p>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 justify-center">
-                    <span className={`inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded-sm ${viewingDetails.isActive !== false ? "bg-success/10 text-success" : "bg-ink-muted/10 text-ink-muted"}`}>
-                      {viewingDetails.isActive !== false ? "Visible" : "Hidden"}
-                    </span>
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-semibold rounded-sm bg-brand/5 text-brand">
-                      {viewingDetails.productCount ?? 0} Products
-                    </span>
-                  </div>
-                </div>
-
-                {/* Right Column: Structured Information */}
-                <div className="flex-1 p-6 overflow-y-auto space-y-6 text-left">
-                  {/* Brand Overview Info */}
-                  <div className="space-y-3">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted">General Info</h4>
-                    <div className="bg-surface-soft/30 border border-border rounded-sm p-4 grid grid-cols-2 gap-4">
-                      <div>
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted block">Country of Origin</span>
-                        <span className="text-sm font-medium text-ink mt-0.5 block">{viewingDetails.country || "—"}</span>
-                      </div>
-                      <div>
-                        <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted block">Website</span>
-                        <span className="text-sm font-medium text-brand mt-0.5 block truncate">
-                          {viewingDetails.website ? (
-                            <a href={viewingDetails.website} target="_blank" rel="noreferrer" className="hover:underline">
-                              {viewingDetails.website.replace(/^https?:\/\/(www\.)?/, "")}
-                            </a>
-                          ) : (
-                            "—"
-                          )}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Supplier Info */}
-                  {viewingDetails.supplierId && (
-                    <div className="space-y-3">
-                      <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted">Supplier & Contacts</h4>
-                      <div className="bg-surface-soft/30 border border-border rounded-sm p-4 space-y-4">
-                        <div>
-                          <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted block">Supplier Name</span>
-                          <span className="text-sm font-semibold text-ink mt-0.5 block">
-                            {viewingDetails.supplier?.name || viewingDetails.supplierName || "—"}
-                          </span>
-                        </div>
-                        <div className="grid grid-cols-2 gap-4 border-t border-border/50 pt-3">
-                          <div>
-                            <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted block">Phone</span>
-                            <span className="text-sm font-medium text-ink font-mono mt-0.5 block">{viewingDetails.supplier?.phone || "—"}</span>
-                          </div>
-                          <div>
-                            <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted block">Email</span>
-                            <span className="text-sm font-medium text-ink mt-0.5 block truncate" title={viewingDetails.supplier?.email}>
-                              {viewingDetails.supplier?.email || "—"}
-                            </span>
-                          </div>
-                        </div>
-                        {viewingDetails.supplier?.contactPerson && (
-                          <div className="grid grid-cols-2 gap-4 border-t border-border/50 pt-3">
-                            <div>
-                              <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted block">Contact Person</span>
-                              <span className="text-sm font-medium text-ink mt-0.5 block">
-                                {viewingDetails.supplier.contactPerson}
-                                {viewingDetails.supplier.contactPosition && (
-                                  <span className="text-xs text-ink-muted font-normal block">
-                                    {viewingDetails.supplier.contactPosition}
-                                  </span>
-                                )}
-                              </span>
-                            </div>
-                            <div>
-                              <span className="text-[10px] font-semibold uppercase tracking-wider text-ink-muted block">Direct Line</span>
-                              <div className="text-sm font-medium text-ink mt-0.5 block">
-                                <span className="font-mono block">
-                                  {viewingDetails.contactPhone || viewingDetails.supplier.contactPhone || "—"}
-                                </span>
-                                {(viewingDetails.contactEmail || viewingDetails.supplier.contactEmail) && (
-                                  <span className="text-xs text-ink-muted block truncate break-all">
-                                    {viewingDetails.contactEmail || viewingDetails.supplier.contactEmail}
-                                  </span>
-                                )}
-                              </div>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                  )}
-
-                  {/* Description */}
-                  <div className="space-y-3">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-ink-muted">Description</h4>
-                    <div className="bg-surface-soft/30 border border-border rounded-sm p-4 text-sm leading-relaxed text-ink-muted whitespace-pre-wrap">
-                      {viewingDetails.description || "No description provided."}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Fixed Footer */}
-              <DialogFooter className="px-6 py-4 border-t border-border bg-surface shrink-0 sm:justify-end">
-                <Button
-                  type="button"
-                  onClick={() => setViewingDetails(null)}
-                  className="rounded-sm shadow-none px-6 h-10 font-medium"
-                  variant="outline"
-                >
-                  Close
-                </Button>
-              </DialogFooter>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
+      <BrandDetailDialog
+        brand={viewingDetails}
+        onClose={() => setViewingDetails(null)}
+      />
     </div>
   );
 }

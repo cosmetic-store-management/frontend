@@ -9,7 +9,7 @@ import {
   useUpdateStaffNotes,
   useDeleteStaff,
 } from "../hooks/useUser";
-import type { CreateStaffFormData } from "../schemas/user.schema";
+import type { CreateStaffFormData } from "../types/user.schema";
 import type { User } from "@/admin/types/user";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";

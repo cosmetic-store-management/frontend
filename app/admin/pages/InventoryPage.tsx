@@ -79,7 +79,7 @@ import {
   adjustStockSchema,
   type RestockFormData,
   type AdjustStockFormData,
-} from "../schemas/inventory.schema";
+} from "../types/inventory.schema";
 
 export function InventoryPage() {
   const [activeTab, setActiveTab] = useState<"stock" | "receipts" | "stocktakes">("stock");
@@ -419,7 +419,7 @@ export function InventoryPage() {
                 </TableBody>
               </Table>
             </CardContent>
-            {stockPagination?.totalPages > 1 && (
+            {stockPagination && stockPagination.totalPages > 1 && (
               <div className="flex items-center justify-center p-4 bg-surface border-t border-border">
                 <Pagination
                   currentPage={stockPage}
@@ -510,7 +510,7 @@ export function InventoryPage() {
                 </TableBody>
               </Table>
             </CardContent>
-            {receiptPagination?.totalPages > 1 && (
+            {receiptPagination && receiptPagination.totalPages > 1 && (
               <div className="flex items-center justify-center p-4 bg-surface border-t border-border">
                 <Pagination
                   currentPage={receiptPage}
@@ -605,7 +605,7 @@ export function InventoryPage() {
                 </TableBody>
               </Table>
             </CardContent>
-            {stocktakePagination?.totalPages > 1 && (
+            {stocktakePagination && stocktakePagination.totalPages > 1 && (
               <div className="flex items-center justify-center p-4 bg-surface border-t border-border">
                 <Pagination
                   currentPage={stocktakePage}

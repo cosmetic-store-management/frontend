@@ -7,7 +7,7 @@ import {
   productSchema,
   type ProductFormData,
   type VariantFormData,
-} from "@/admin/schemas/product.schema";
+} from "@/admin/types/product.schema";
 import { ProductBasicInfo } from "./ProductBasicInfo";
 import { ProductVariants } from "./ProductVariants";
 import { ProductImages } from "./ProductImages";

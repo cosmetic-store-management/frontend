@@ -96,7 +96,7 @@ const getDisplayedActivities = (order: Order, rawActivities: OrderActivity[]): D
     } else if (description.includes("Online order created")) {
       description = "Online order placed successfully";
     } else if (description.includes("Collected amount")) {
-      const amountMatch = description.match(/[\d\.]+/);
+      const amountMatch = description.match(/[\d.]+/);
       const amountStr = amountMatch ? amountMatch[0] : "";
       const methodStr = description.includes("QR Code") ? "QR Code" : (description.includes("Cash") || description.includes("cash") ? "Cash" : "Card");
       description = `Payment of ${amountStr || "order total"} VND successfully received via ${methodStr}`;

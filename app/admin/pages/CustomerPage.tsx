@@ -99,7 +99,7 @@ import {
   type UpdateCustomerFormData,
   type UpdateNotesFormData,
   type AdjustPointsFormData,
-} from "../schemas/customer.schema";
+} from "../types/customer.schema";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { CustomerFormModal } from "../components/customers/CustomerFormModal";
 import { CustomerOrderHistoryModal } from "../components/customers/CustomerOrderHistoryModal";

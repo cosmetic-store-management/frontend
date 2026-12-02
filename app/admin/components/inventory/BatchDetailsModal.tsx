@@ -69,7 +69,7 @@ export default function BatchDetailsModal({
           setTxs(res.transactions);
           setTxPagination({
             totalPages: res.pagination.totalPages,
-            totalItems: res.pagination.totalItems,
+            totalItems: res.pagination.totalItems ?? res.pagination.total ?? 0,
           });
         })
         .catch(console.error)

@@ -12,7 +12,7 @@ import type { Customer } from "@/admin/services/user.service";
 import {
   updateCustomerSchema,
   type UpdateCustomerFormData,
-} from "../../schemas/customer.schema";
+} from "../../types/customer.schema";
 
 interface CustomerFormModalProps {
   open: boolean;

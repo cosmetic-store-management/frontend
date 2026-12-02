@@ -39,7 +39,7 @@ import {
 import {
   categorySchema,
   type CategoryFormData,
-} from "@/admin/schemas/category.schema";
+} from "@/admin/types/category.schema";
 import type { Category } from "@/admin/types/category";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -283,7 +283,11 @@ export function CategoryPage() {
   const toggleExpand = (id: string) => {
     setExpanded((prev) => {
       const n = new Set(prev);
-      n.has(id) ? n.delete(id) : n.add(id);
+      if (n.has(id)) {
+        n.delete(id);
+      } else {
+        n.add(id);
+      }
       return n;
     });
   };

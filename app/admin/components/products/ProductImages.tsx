@@ -8,7 +8,7 @@ import { Plus } from "lucide-react";
 import { ImageUpload } from "@/components/ui/image-upload";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
-import type { ProductFormData } from "@/admin/schemas/product.schema";
+import type { ProductFormData } from "@/admin/types/product.schema";
 
 type ProductImagesProps = {
   control: Control<ProductFormData>;

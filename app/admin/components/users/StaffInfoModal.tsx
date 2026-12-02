@@ -14,7 +14,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   updateStaffInfoSchema as updateInfoSchema,
   type UpdateStaffInfoFormData as UpdateInfoFormData,
-} from "@/admin/schemas/user.schema";
+} from "@/admin/types/user.schema";
 import type { User } from "@/admin/types/user";
 
 interface StaffInfoModalProps {

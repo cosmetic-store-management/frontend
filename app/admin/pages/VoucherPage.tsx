@@ -30,7 +30,7 @@ import {
   useUpdateVoucher,
   useDeleteVoucher,
 } from "../hooks/useVoucher";
-import { voucherSchema, type VoucherFormData } from "../schemas/voucher.schema";
+import { voucherSchema, type VoucherFormData } from "../types/voucher.schema";
 import type { Voucher } from "@/admin/types/voucher";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

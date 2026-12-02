@@ -57,7 +57,7 @@ import type { ReviewAdmin } from "../services/review.service";
 import {
   replyReviewSchema,
   type ReplyReviewFormData,
-} from "../schemas/review.schema";
+} from "../types/review.schema";
 
 export function ReviewPage() {
   const {

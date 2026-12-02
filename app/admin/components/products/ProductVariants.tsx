@@ -14,7 +14,7 @@ import { Switch } from "@/components/ui/switch";
 import type {
   ProductFormData,
   VariantFormData,
-} from "@/admin/schemas/product.schema";
+} from "@/admin/types/product.schema";
 
 type ProductVariantsProps = {
   control: Control<ProductFormData>;

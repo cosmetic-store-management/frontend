@@ -72,8 +72,8 @@ export function BulkRestockModal({
         let notFoundCount = 0;
 
         data.forEach((row) => {
-          const codeVal = row["Barcode"] || row["Barcode"] || row["barcode"] || row["SKU"] || row["SKU"] || row["sku"];
-          const rawQty = row["Quantity"] || row["Quantity"] || row["qty"];
+          const codeVal = row["Barcode"] || row["barcode"] || row["SKU"] || row["sku"];
+          const rawQty = row["Quantity"] || row["qty"];
           const rawPrice = row["Import price"] || row["Price"] || row["price"];
 
           if (!codeVal) return;

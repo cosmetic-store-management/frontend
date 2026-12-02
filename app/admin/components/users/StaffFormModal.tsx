@@ -15,7 +15,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   createStaffSchema,
   type CreateStaffFormData,
-} from "../../schemas/user.schema";
+} from "../../types/user.schema";
 import {
   MODULES,
   ACTIONS,

@@ -12,7 +12,7 @@ import type { Customer } from "@/admin/services/user.service";
 import {
   updateNotesSchema,
   type UpdateNotesFormData,
-} from "../../schemas/customer.schema";
+} from "../../types/customer.schema";
 
 const getInitials = (name: string) => {
   const parts = name.trim().split(/\s+/);

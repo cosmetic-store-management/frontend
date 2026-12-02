@@ -37,7 +37,7 @@ import { DateTimePicker } from "@/components/ui/date-picker";
 import {
   flashSaleSchema,
   FlashSaleFormData,
-} from "@/admin/schemas/flash-sale.schema";
+} from "@/admin/types/flash-sale.schema";
 import { formatCurrency } from "@/lib/utils";
 import { ProductSelectModal } from "../products/ProductSelectModal";
 import {

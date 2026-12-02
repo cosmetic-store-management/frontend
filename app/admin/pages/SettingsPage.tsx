@@ -37,7 +37,7 @@ import {
   type SettingsFormData,
   type AccountFormData,
   type PasswordFormData,
-} from "../schemas/settings.schema";
+} from "../types/settings.schema";
 
 export function SettingsPage() {
   const { data: settings, isLoading } = useSettings();

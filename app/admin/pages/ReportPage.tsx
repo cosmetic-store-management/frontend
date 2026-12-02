@@ -36,31 +36,18 @@ import {
   ComposedChart,
 } from "recharts";
 
-export function ReportPage() {
-  const [range, setRange] = useState<"today" | "week" | "month" | "year">(
-    "month",
-  );
+import {
+  getReportDateRange,
+  type ReportDateRangeKey,
+} from "@/admin/domain/report-date.domain";
 
-  // Date calculation logic
-  const { startDate, endDate } = useMemo(() => {
-    const now = new Date();
-    const start = new Date();
-    if (range === "today") {
-      start.setHours(0, 0, 0, 0);
-    } else if (range === "week") {
-      const day = start.getDay();
-      const diff = start.getDate() - day + (day === 0 ? -6 : 1);
-      start.setDate(diff);
-      start.setHours(0, 0, 0, 0);
-    } else if (range === "month") {
-      start.setDate(1);
-      start.setHours(0, 0, 0, 0);
-    } else {
-      start.setMonth(0, 1);
-      start.setHours(0, 0, 0, 0);
-    }
-    return { startDate: start.toISOString(), endDate: now.toISOString() };
-  }, [range]);
+export function ReportPage() {
+  const [range, setRange] = useState<ReportDateRangeKey>("month");
+
+  const { startDate, endDate } = useMemo(
+    () => getReportDateRange(range),
+    [range],
+  );
 
   const { data, isLoading } = useDashboardData(startDate, endDate);
   const { data: completionData } = useCompletionRates(startDate, endDate);
@@ -120,8 +107,8 @@ export function ReportPage() {
   const hasPaymentData = paymentChartData.some((d) => d.value > 0);
 
   const channelChartData = [
-    { name: "Online Store", value: (data as any).channelStats?.online?.revenue || 0 },
-    { name: "POS Register", value: (data as any).channelStats?.pos?.revenue || 0 },
+    { name: "Online Store", value: data.channelStats?.online?.revenue || 0 },
+    { name: "POS Register", value: data.channelStats?.pos?.revenue || 0 },
   ];
   const hasChannelData = channelChartData.some((d) => d.value > 0);
 
@@ -424,15 +411,15 @@ export function ReportPage() {
                   <div className="space-y-1.5">
                     <div className="flex justify-between text-[11px]">
                       <span className="text-ink-muted">Revenue:</span>
-                      <span className="font-semibold text-ink">{((data as any).channelStats?.online?.revenue || 0).toLocaleString("vi-VN")}₫</span>
+                      <span className="font-semibold text-ink">{(data.channelStats?.online?.revenue || 0).toLocaleString("vi-VN")}₫</span>
                     </div>
                     <div className="flex justify-between text-[11px]">
                       <span className="text-ink-muted">Total Orders:</span>
-                      <span className="font-semibold text-ink">{((data as any).channelStats?.online?.orders || 0)} orders</span>
+                      <span className="font-semibold text-ink">{(data.channelStats?.online?.orders || 0)} orders</span>
                     </div>
                     <div className="flex justify-between text-[11px]">
                       <span className="text-ink-muted">Profit:</span>
-                      <span className="font-semibold text-brand">{((data as any).channelStats?.online?.profit || 0).toLocaleString("vi-VN")}₫</span>
+                      <span className="font-semibold text-brand">{(data.channelStats?.online?.profit || 0).toLocaleString("vi-VN")}₫</span>
                     </div>
                   </div>
                 </div>
@@ -443,15 +430,15 @@ export function ReportPage() {
                   <div className="space-y-1.5">
                     <div className="flex justify-between text-[11px]">
                       <span className="text-ink-muted">Revenue:</span>
-                      <span className="font-semibold text-ink">{((data as any).channelStats?.pos?.revenue || 0).toLocaleString("vi-VN")}₫</span>
+                      <span className="font-semibold text-ink">{(data.channelStats?.pos?.revenue || 0).toLocaleString("vi-VN")}₫</span>
                     </div>
                     <div className="flex justify-between text-[11px]">
                       <span className="text-ink-muted">Total Orders:</span>
-                      <span className="font-semibold text-ink">{((data as any).channelStats?.pos?.orders || 0)} orders</span>
+                      <span className="font-semibold text-ink">{(data.channelStats?.pos?.orders || 0)} orders</span>
                     </div>
                     <div className="flex justify-between text-[11px]">
                       <span className="text-ink-muted">Profit:</span>
-                      <span className="font-semibold text-emerald-600">{((data as any).channelStats?.pos?.profit || 0).toLocaleString("vi-VN")}₫</span>
+                      <span className="font-semibold text-emerald-600">{(data.channelStats?.pos?.profit || 0).toLocaleString("vi-VN")}₫</span>
                     </div>
                   </div>
                 </div>

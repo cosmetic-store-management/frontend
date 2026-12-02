@@ -19,7 +19,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import type { ProductFormData } from "@/admin/schemas/product.schema";
+import type { ProductFormData } from "@/admin/types/product.schema";
 import type { Category } from "@/admin/types/category";
 
 type ProductBasicInfoProps = {

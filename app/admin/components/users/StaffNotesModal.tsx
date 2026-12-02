@@ -8,7 +8,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   updateStaffNotesSchema as updateNotesSchema,
   type UpdateStaffNotesFormData as UpdateNotesFormData,
-} from "@/admin/schemas/user.schema";
+} from "@/admin/types/user.schema";
 import type { User } from "@/admin/types/user";
 import { useEffect } from "react";
 
