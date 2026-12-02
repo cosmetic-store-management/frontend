@@ -6,7 +6,7 @@ import { useForgotPassword } from "@/auth/hooks/useAuth";
 import {
   forgotPasswordSchema,
   type ForgotPasswordForm,
-} from "../schemas/auth.schema";
+} from "../types/auth.schema";
 import { toast } from "@/lib/toast";
 import { Loader2, ArrowLeft, Mail, Sparkles } from "lucide-react";
 import { useStats } from "@/public/hooks/useSetting";

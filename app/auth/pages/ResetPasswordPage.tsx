@@ -5,7 +5,7 @@ import { useResetPassword } from "@/auth/hooks/useAuth";
 import {
   resetPasswordSchema,
   type ResetPasswordForm,
-} from "../schemas/auth.schema";
+} from "../types/auth.schema";
 import { toast } from "@/lib/toast";
 import { Lock, Loader2 } from "lucide-react";
 

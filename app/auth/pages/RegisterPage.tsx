@@ -3,7 +3,7 @@ import { Loader2, Sparkles, Eye, EyeOff, Check, UserPlus } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRegister, useSocialLogin } from "@/auth/hooks/useAuth";
-import { registerSchema, type RegisterForm } from "../schemas/auth.schema";
+import { registerSchema, type RegisterForm } from "../types/auth.schema";
 import { toast } from "@/lib/toast";
 import { useState } from "react";
 
