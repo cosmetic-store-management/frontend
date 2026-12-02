@@ -14,7 +14,7 @@ import {
   changePasswordSchema,
   type AccountUpdateFormData,
   type ChangePasswordFormData,
-} from "@/public/schemas/account.schema";
+} from "@/public/types/account.schema";
 import { toast } from "@/lib/toast";
 
 const MAX_AVATAR_SIZE = 1.5 * 1024 * 1024;

@@ -1,5 +1,5 @@
 import { apiClient } from "@/lib/client";
-import type { PaymentMethod } from "@/public/schemas/checkout.schema";
+import type { PaymentMethod } from "@/public/types/checkout.schema";
 
 export interface CreateOrderPayload {
   receiverName: string;

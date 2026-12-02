@@ -26,7 +26,7 @@ import {
   checkoutSchema,
   PAYMENT_METHODS,
   type CheckoutFormData,
-} from "../schemas/checkout.schema";
+} from "../types/checkout.schema";
 import { StripePaymentModal } from "../components/checkout/StripePaymentModal";
 
 const PAYMENT_ICON_MAP: Record<string, React.ReactNode> = {
@@ -179,9 +179,6 @@ export function CheckoutPage() {
       );
     }, 350);
     return () => clearTimeout(id);
-    {
-      /* eslint-disable-next-line  */
-    }
   }, [items, usedPoints, voucherCode]);
 
   // ── Guard sau tất cả hooks ───────────────────────────────────────────

@@ -22,7 +22,7 @@ import { useVietnamAddress } from "@/public/hooks/useVietnamAddress";
 import {
   addressSchema,
   type AddressFormData,
-} from "@/public/schemas/account.schema";
+} from "@/public/types/account.schema";
 import { toast } from "@/lib/toast";
 import DeleteModal from "@/components/ui/delete-modal";
 
