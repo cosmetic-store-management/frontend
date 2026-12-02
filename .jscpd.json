@@ -1,0 +1,8 @@
+{
+  "threshold": 15,
+  "reporters": ["console"],
+  "ignore": ["**/node_modules/**", "**/build/**", "**/.react-router/**"],
+  "format": ["typescript", "tsx"],
+  "minLines": 20,
+  "minTokens": 100
+}
