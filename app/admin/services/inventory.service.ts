@@ -1,5 +1,13 @@
 import { apiClient } from "@/lib/client";
 
+export interface PaginationMeta {
+  page: number;
+  limit: number;
+  total: number;
+  totalItems?: number;
+  totalPages: number;
+}
+
 export interface InventoryItem {
   id: string;
   name: string;
@@ -8,13 +16,11 @@ export interface InventoryItem {
   stock: number;
   minStock: number;
   mac: number;
-  // Brand — source of truth from product.brandId populate
   brandId?: string;
   brandName?: string;
   brandImage?: string;
   productImage?: string;
   expiringBatchesCount?: number;
-  // Compat field
   supplier: string;
   lastUpdated: string;
 }
@@ -23,7 +29,24 @@ export interface InventoryTransaction {
   id: string;
   sku: string;
   type: "in" | "out" | "adjustment";
-  businessType: "Item Receipt" | "Item Fulfillment" | "Inventory Adjustment" | "Customer Return";
+  businessType:
+    | "Item Receipt"
+    | "Item Fulfillment"
+    | "Inventory Adjustment"
+    | "Customer Return";
+  qty: number;
+  user: string;
+  date: string;
+  productName?: string;
+  productImage?: string;
+  barcode?: string;
+  price?: number;
+}
+
+interface RawInventoryTransaction {
+  id: string;
+  sku: string;
+  type: "in" | "out" | "adjustment";
   qty: number;
   user: string;
   date: string;
@@ -48,44 +71,35 @@ export interface Supplier {
   notes?: string;
 }
 
+type RawSupplier = Omit<Supplier, "id"> & { _id?: string; id?: string };
+
+function mapSupplier(s: RawSupplier): Supplier {
+  return {
+    id: s._id || s.id || "",
+    name: s.name,
+    phone: s.phone,
+    email: s.email,
+    address: s.address,
+    taxCode: s.taxCode,
+    contactPerson: s.contactPerson,
+    contactPhone: s.contactPhone,
+    contactEmail: s.contactEmail,
+    contactPosition: s.contactPosition,
+    isActive: s.isActive,
+    notes: s.notes,
+  };
+}
+
 export function getSuppliers(): Promise<Supplier[]> {
   return apiClient
-    .get<{ suppliers: any[] }>("/inventory/suppliers")
-    .then((res) =>
-      res.suppliers.map((s) => ({
-        id: s._id || s.id,
-        name: s.name,
-        phone: s.phone,
-        email: s.email,
-        address: s.address,
-        taxCode: s.taxCode,
-        contactPerson: s.contactPerson,
-        contactPhone: s.contactPhone,
-        contactEmail: s.contactEmail,
-        contactPosition: s.contactPosition,
-        isActive: s.isActive,
-        notes: s.notes,
-      })),
-    );
+    .get<{ suppliers: RawSupplier[] }>("/inventory/suppliers")
+    .then((res) => res.suppliers.map(mapSupplier));
 }
 
 export function createSupplier(data: Omit<Supplier, "id">): Promise<Supplier> {
   return apiClient
-    .post<{ supplier: any }>("/inventory/suppliers", data)
-    .then((res) => ({
-      id: res.supplier._id || res.supplier.id,
-      name: res.supplier.name,
-      phone: res.supplier.phone,
-      email: res.supplier.email,
-      address: res.supplier.address,
-      taxCode: res.supplier.taxCode,
-      contactPerson: res.supplier.contactPerson,
-      contactPhone: res.supplier.contactPhone,
-      contactEmail: res.supplier.contactEmail,
-      contactPosition: res.supplier.contactPosition,
-      isActive: res.supplier.isActive,
-      notes: res.supplier.notes,
-    }));
+    .post<{ supplier: RawSupplier }>("/inventory/suppliers", data)
+    .then((res) => mapSupplier(res.supplier));
 }
 
 export function updateSupplier(
@@ -93,21 +107,8 @@ export function updateSupplier(
   data: Partial<Omit<Supplier, "id">>,
 ): Promise<Supplier> {
   return apiClient
-    .put<{ supplier: any }>(`/inventory/suppliers/${id}`, data)
-    .then((res) => ({
-      id: res.supplier._id || res.supplier.id,
-      name: res.supplier.name,
-      phone: res.supplier.phone,
-      email: res.supplier.email,
-      address: res.supplier.address,
-      taxCode: res.supplier.taxCode,
-      contactPerson: res.supplier.contactPerson,
-      contactPhone: res.supplier.contactPhone,
-      contactEmail: res.supplier.contactEmail,
-      contactPosition: res.supplier.contactPosition,
-      isActive: res.supplier.isActive,
-      notes: res.supplier.notes,
-    }));
+    .put<{ supplier: RawSupplier }>(`/inventory/suppliers/${id}`, data)
+    .then((res) => mapSupplier(res.supplier));
 }
 
 export function deleteSupplier(id: string): Promise<void> {
@@ -119,13 +120,11 @@ export function getStockList(params: {
   page?: number;
   limit?: number;
   stockStatus?: string;
-}): Promise<{ stock: InventoryItem[]; pagination: any }> {
-  return apiClient
-    .get<{
-      stock: InventoryItem[];
-      pagination: any;
-    }>("/inventory/stock", params)
-    .then((res) => res);
+}): Promise<{ stock: InventoryItem[]; pagination: PaginationMeta }> {
+  return apiClient.get<{
+    stock: InventoryItem[];
+    pagination: PaginationMeta;
+  }>("/inventory/stock", params);
 }
 
 export function getTransactions(params: {
@@ -133,11 +132,14 @@ export function getTransactions(params: {
   limit?: number;
   type?: string;
   variantId?: string;
-}): Promise<{ transactions: InventoryTransaction[]; pagination: any }> {
+}): Promise<{
+  transactions: InventoryTransaction[];
+  pagination: PaginationMeta;
+}> {
   return apiClient
     .get<{
-      transactions: any[];
-      pagination: any;
+      transactions: RawInventoryTransaction[];
+      pagination: PaginationMeta;
     }>("/inventory/transactions", params)
     .then((res) => ({
       transactions: res.transactions.map((tx) => ({
@@ -145,7 +147,7 @@ export function getTransactions(params: {
         sku: tx.sku,
         type: tx.type,
         businessType:
-          tx.id.startsWith("TXRET")
+          tx.id.startsWith("TXRET") || tx.id.startsWith("TXRMA")
             ? "Customer Return"
             : tx.type === "in"
               ? "Item Receipt"
@@ -213,7 +215,7 @@ export function getGoodsReceipts(params: {
   page?: number;
   limit?: number;
   search?: string;
-}): Promise<{ receipts: GoodsReceipt[]; pagination: any }> {
+}): Promise<{ receipts: GoodsReceipt[]; pagination: PaginationMeta }> {
   return apiClient.get("/inventory/goods-receipts", params);
 }
 
@@ -225,7 +227,7 @@ export function getStocktakes(params: {
   page?: number;
   limit?: number;
   search?: string;
-}): Promise<{ stocktakes: Stocktake[]; pagination: any }> {
+}): Promise<{ stocktakes: Stocktake[]; pagination: PaginationMeta }> {
   return apiClient.get("/inventory/stocktakes", params);
 }
 
@@ -304,4 +306,42 @@ export function getInventoryStats(): Promise<{
   lowStock: number;
 }> {
   return apiClient.get("/inventory/stats");
+}
+
+export interface ExpiringBatchAlertItem {
+  _id: string;
+  batchCode: string;
+  variantId: string;
+  variantName: string;
+  sku: string;
+  productName: string;
+  productSlug: string;
+  remainingQty: number;
+  importPrice: number;
+  atRiskValue: number;
+  expiryDate: string;
+  daysRemaining: number;
+  severity: "expired" | "critical_30d" | "warning_60d" | "notice_90d";
+}
+
+export interface ExpiringBatchesResponse {
+  daysWindow: number;
+  summary: {
+    expired: number;
+    critical30d: number;
+    warning60d: number;
+    notice90d: number;
+    totalBatches: number;
+    totalAtRiskQty: number;
+    totalAtRiskValue: number;
+  };
+  items: ExpiringBatchAlertItem[];
+}
+
+export function getExpiringBatches(
+  days: number = 90,
+): Promise<ExpiringBatchesResponse> {
+  return apiClient.get<ExpiringBatchesResponse>("/inventory/expiring-batches", {
+    days,
+  });
 }

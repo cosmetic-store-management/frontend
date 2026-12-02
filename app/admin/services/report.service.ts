@@ -35,6 +35,10 @@ export interface DashboardStats {
     stock: number;
     minStock: number;
   }[];
+  channelStats?: {
+    online?: { revenue: number; orders: number; profit: number };
+    pos?: { revenue: number; orders: number; profit: number };
+  };
 }
 
 export function getDashboardData(
@@ -169,4 +173,41 @@ export function getPaymentMethodsStats(
   if (endDate) params.append("endDate", endDate);
   const qs = params.toString() ? `?${params.toString()}` : "";
   return apiClient.get<PaymentMethodsData[]>(`/reports/payment-methods${qs}`);
+}
+
+export interface CogsMarginProductItem {
+  productId: string;
+  variantId: string;
+  productName: string;
+  variantName: string;
+  unitsSold: number;
+  revenue: number;
+  cogs: number;
+  grossProfit: number;
+  grossMarginPercent: number;
+}
+
+export interface CogsMarginReportResponse {
+  summary: {
+    totalRevenue: number;
+    totalCogs: number;
+    grossProfit: number;
+    grossMarginPercent: number;
+    completedOrders: number;
+  };
+  products: CogsMarginProductItem[];
+}
+
+export function getCogsMarginReport(
+  startDate?: string,
+  endDate?: string,
+  limit: number = 50,
+): Promise<CogsMarginReportResponse> {
+  const params = new URLSearchParams();
+  if (startDate) params.append("startDate", startDate);
+  if (endDate) params.append("endDate", endDate);
+  params.append("limit", String(limit));
+  return apiClient.get<CogsMarginReportResponse>(
+    `/reports/cogs-margin?${params.toString()}`,
+  );
 }

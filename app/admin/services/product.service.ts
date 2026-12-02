@@ -1,6 +1,6 @@
 import { apiClient } from "@/lib/client";
 import type { Product } from "@/admin/types/product";
-import type { ProductFormData } from "@/admin/schemas/product.schema";
+import type { ProductFormData } from "@/admin/types/product.schema";
 
 export interface ProductQuery {
   category?: string;
