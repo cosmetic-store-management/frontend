@@ -41,6 +41,7 @@ export default [
     ...prefix("admin", [
       index("./routes/admin/dashboard.tsx"),
       route("orders", "./routes/admin/order.tsx"),
+      route("returns", "./routes/admin/return.tsx"),
       route("pos", "./routes/admin/pos.tsx"),
       route("inventory", "./routes/admin/inventory.tsx"),
       route("products", "./routes/admin/product.tsx"),
