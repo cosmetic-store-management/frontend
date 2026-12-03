@@ -40,6 +40,8 @@ import {
   getReportDateRange,
   type ReportDateRangeKey,
 } from "@/admin/domain/report-date.domain";
+import { ExpiryAlertWidget } from "@/admin/components/dashboard/ExpiryAlertWidget";
+import { CogsMarginWidget } from "@/admin/components/dashboard/CogsMarginWidget";
 
 export function ReportPage() {
   const [range, setRange] = useState<ReportDateRangeKey>("month");
@@ -634,6 +636,11 @@ export function ReportPage() {
             </div>
           )}
         </div>
+      </div>
+
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <CogsMarginWidget startDate={startDate} endDate={endDate} />
+        <ExpiryAlertWidget days={90} />
       </div>
     </div>
   );
