@@ -9,11 +9,12 @@ export default defineConfig({
     process.env.VITEST ? null : reactRouter(),
     tailwindcss(),
     babel({
-      include: /\.[jt]sx?$/,
-      filter: /\.[jt]sx?$/,
+      include: /\.[jt]sx?(?:\?.*)?$/,
+      exclude: /node_modules/,
       babelConfig: {
-        presets: ["@babel/preset-typescript"],
         plugins: [
+          "@babel/plugin-syntax-jsx",
+          ["@babel/plugin-transform-typescript", { isTSX: true, allExtensions: true }],
           ["babel-plugin-react-compiler"]
         ],
       },
