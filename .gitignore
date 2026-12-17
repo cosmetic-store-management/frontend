@@ -35,6 +35,7 @@ tests/
 .env.production.local
 .vercel
 .env*
+!.env.example
 
 # Vite
 *.local
