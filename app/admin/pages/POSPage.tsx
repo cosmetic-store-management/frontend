@@ -152,6 +152,10 @@ export function POSPage() {
   });
 
   const addToCart = (product: POSProduct) => {
+    if (!activeShift) {
+      toast.warning("Open a POS shift before adding products.");
+      return;
+    }
     if (product.stock <= 0) {
       toast.error("Product is out of stock!");
       return;
@@ -352,7 +356,7 @@ export function POSPage() {
           </div>
         )}
       </div>
-      <div className={`flex-1 flex flex-col lg:flex-row gap-5 min-h-0 ${!activeShift ? "pointer-events-none opacity-60" : ""}`}>
+      <div className="flex-1 flex flex-col lg:flex-row gap-5 min-h-0">
       {/* Left panel: Products */}
       <div className="flex-1 flex flex-col min-h-125 bg-surface border border-border rounded-sm p-5 shadow-ui-soft">
         {/* Search */}
@@ -412,8 +416,6 @@ export function POSPage() {
           )}
         </div>
       </div>
-    </div>
-
       {/* Cart details & checkout */}
       <div className="w-full lg:w-96 flex flex-col bg-surface border border-border rounded-sm shadow-ui-soft min-h-0">
         {/* Cart Header */}
@@ -663,6 +665,8 @@ export function POSPage() {
             Checkout
           </Button>
         </div>
+      </div>
+
       </div>
 
       {/* Success Dialog */}
