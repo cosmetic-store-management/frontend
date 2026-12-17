@@ -1,4 +1,4 @@
-import { Link, useNavigate, useLocation } from "react-router";
+import { Link, useLocation } from "react-router";
 import { Lock, Loader2, Sparkles, Eye, EyeOff, Check } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -12,7 +12,6 @@ import { useStats } from "@/public/hooks/useSetting";
 export default function LoginPage() {
   
   const loginMutation = useLogin();
-  const navigate = useNavigate();
   const location = useLocation();
   const [showPw, setShowPw] = useState(false);
   const { stats } = useStats();
@@ -44,11 +43,17 @@ export default function LoginPage() {
       toast.success("Welcome back! ✨");
       const params = new URLSearchParams(location.search);
       const returnUrl = params.get("returnUrl");
-      if (["owner", "manager", "staff"].includes(user?.role || "")) {
-        window.location.href = "/admin";
-      } else {
-        window.location.href = returnUrl || "/";
-      }
+      // Preserve the user's intended destination (e.g. /account after
+      // clicking the topbar user icon), including for admin accounts.
+      // Only accept same-origin relative paths to avoid an open redirect.
+      const safeReturnUrl =
+        returnUrl && returnUrl.startsWith("/") && !returnUrl.startsWith("//")
+          ? returnUrl
+          : null;
+      const isAdmin = ["owner", "manager", "staff"].includes(
+        user?.role || "",
+      );
+      window.location.href = safeReturnUrl || (isAdmin ? "/admin" : "/");
     } catch (err: any) {
       toast.error(
         err instanceof Error
