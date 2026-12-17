@@ -24,6 +24,7 @@ const ORDER_STATUS_TABS = [
   { key: "pending", label: "Pending" },
   { key: "processing", label: "Processing" },
   { key: "shipping", label: "Shipping" },
+  { key: "delivery_failed", label: "Delivery failed" },
   { key: "completed", label: "Completed" },
   { key: "cancelled", label: "Cancelled" },
   { key: "return_pending", label: "Return Requested" },
@@ -48,6 +49,11 @@ const STATUS_META: Record<
     label: "Out for delivery",
     icon: Truck,
     className: "bg-ink/5 text-ink-muted",
+  },
+  delivery_failed: {
+    label: "Delivery failed",
+    icon: X,
+    className: "bg-danger/10 text-danger",
   },
   completed: {
     label: "Delivered",
@@ -90,6 +96,7 @@ export function OrdersPage() {
   const [confirmCancelId, setConfirmCancelId] = useState<string | null>(null);
   const [returnOrderId, setReturnOrderId] = useState<string | null>(null);
   const [returnReason, setReturnReason] = useState("");
+  const [returnQuantities, setReturnQuantities] = useState<Record<string, number>>({});
   const returnMutation = useRequestReturnOrder();
 
   const filtered =
@@ -117,7 +124,19 @@ export function OrdersPage() {
       return;
     }
     try {
-      await returnMutation.mutateAsync({ orderId, reason: returnReason });
+      const order = orders.find((item: any) => item.id === orderId);
+      const selectedItems = (order?.items ?? [])
+        .map((item: any) => ({ variantId: item.variantId, quantity: returnQuantities[item.variantId] || 0 }))
+        .filter((item: any) => item.quantity > 0);
+      if (selectedItems.length === 0) {
+        toast.error("Select at least one item to return");
+        return;
+      }
+      await returnMutation.mutateAsync({
+        orderId,
+        reason: returnReason,
+        items: selectedItems,
+      });
       setReturnOrderId(null);
       setReturnReason("");
       toast.success("Return request has been submitted");
@@ -453,6 +472,24 @@ export function OrdersPage() {
                           return returnOrderId === order.id ? (
                             <div className="space-y-2 pt-2 border-t border-border/40">
                               <p className="text-xs text-ink font-medium">
+                                Select items and quantities to return:
+                              </p>
+                              <div className="space-y-2 rounded-sm border border-border/60 bg-white p-2">
+                                {(order.items ?? []).map((item: any) => (
+                                  <div key={item.variantId} className="flex items-center justify-between gap-2 text-xs">
+                                    <span className="min-w-0 truncate text-ink">{item.productName} · {item.variantName} (max {item.quantity})</span>
+                                    <input
+                                      className="h-8 w-20 rounded-sm border border-border px-2 text-right"
+                                      type="number"
+                                      min={0}
+                                      max={item.quantity}
+                                      value={returnQuantities[item.variantId] ?? 0}
+                                      onChange={(e) => setReturnQuantities((current) => ({ ...current, [item.variantId]: Math.min(item.quantity, Math.max(0, Number(e.target.value) || 0)) }))}
+                                    />
+                                  </div>
+                                ))}
+                              </div>
+                              <p className="text-xs text-ink font-medium">
                                 Reason for return/refund:
                               </p>
                               <textarea
@@ -489,7 +526,10 @@ export function OrdersPage() {
                             </div>
                           ) : (
                             <button
-                              onClick={() => setReturnOrderId(order.id)}
+                              onClick={() => {
+                                setReturnOrderId(order.id);
+                                setReturnQuantities(Object.fromEntries((order.items ?? []).map((item: any) => [item.variantId, 0])));
+                              }}
                               className="w-full border border-warning/40 text-warning text-sm font-medium py-2 rounded-sm hover:bg-warning/5 transition-colors mt-2"
                             >
                               Request Return / Refund

@@ -22,6 +22,7 @@ import {
   Zap,
   Clock,
   Truck,
+  RotateCcw,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth, useLogout } from "@/auth/hooks/useAuth";
@@ -158,13 +159,15 @@ export default function AdminSidebar() {
   };
 
   const isOrderRoute =
-    pathname === "/admin/pos" || pathname === "/admin/orders";
+    pathname === "/admin/pos" ||
+    pathname === "/admin/orders" ||
+    pathname === "/admin/returns";
+  const isWarehouseRoute =
+    pathname === "/admin/inventory" || pathname === "/admin/suppliers";
   const isCatalogRoute =
     pathname === "/admin/products" ||
     pathname === "/admin/categories" ||
-    pathname === "/admin/brands" ||
-    pathname === "/admin/suppliers" ||
-    pathname === "/admin/inventory";
+    pathname === "/admin/brands";
   const isCustomerRoute =
     pathname === "/admin/customers" || pathname === "/admin/reviews";
   const isMarketingRoute =
@@ -175,16 +178,15 @@ export default function AdminSidebar() {
     pathname === "/admin/settings";
 
   const [orderOpen, setOrderOpen] = useState(isOrderRoute);
+  const [warehouseOpen, setWarehouseOpen] = useState(isWarehouseRoute);
   const [catalogOpen, setCatalogOpen] = useState(isCatalogRoute);
   const [customerOpen, setCustomerOpen] = useState(isCustomerRoute);
   const [marketingOpen, setMarketingOpen] = useState(isMarketingRoute);
   const [systemOpen, setSystemOpen] = useState(isSystemRoute);
 
   useEffect(() => {
-    {
-       
-    }
     if (isOrderRoute) setOrderOpen(true);
+    if (isWarehouseRoute) setWarehouseOpen(true);
     if (isCatalogRoute) setCatalogOpen(true);
     if (isCustomerRoute) setCustomerOpen(true);
     if (isMarketingRoute) setMarketingOpen(true);
@@ -192,6 +194,7 @@ export default function AdminSidebar() {
   }, [
     pathname,
     isOrderRoute,
+    isWarehouseRoute,
     isCatalogRoute,
     isCustomerRoute,
     isMarketingRoute,
@@ -260,6 +263,41 @@ export default function AdminSidebar() {
                   active={pathname === "/admin/orders"}
                 />
               )}
+              {hasPerm("orders.view") && (
+                <SubNavItem
+                  to="/admin/returns"
+                  icon={RotateCcw}
+                  label="Returns (RMA)"
+                  active={pathname === "/admin/returns"}
+                />
+              )}
+            </NavGroup>
+          </>
+        )}
+
+        {/* WAREHOUSE */}
+        {hasPerm("products.view") && (
+          <>
+            <SectionLabel label="Warehouse" />
+            <NavGroup
+              icon={Box}
+              label="Warehouse"
+              isActive={isWarehouseRoute}
+              isOpen={warehouseOpen}
+              onToggle={() => setWarehouseOpen(!warehouseOpen)}
+            >
+              <SubNavItem
+                to="/admin/inventory"
+                icon={Box}
+                label="Inventory & Batches"
+                active={pathname === "/admin/inventory"}
+              />
+              <SubNavItem
+                to="/admin/suppliers"
+                icon={Truck}
+                label="Suppliers"
+                active={pathname === "/admin/suppliers"}
+              />
             </NavGroup>
           </>
         )}
@@ -270,7 +308,7 @@ export default function AdminSidebar() {
             <SectionLabel label="Catalog" />
             <NavGroup
               icon={Package}
-              label="Products"
+              label="Catalog"
               isActive={isCatalogRoute}
               isOpen={catalogOpen}
               onToggle={() => setCatalogOpen(!catalogOpen)}
@@ -280,12 +318,6 @@ export default function AdminSidebar() {
                 icon={Package}
                 label="Product List"
                 active={pathname === "/admin/products"}
-              />
-              <SubNavItem
-                to="/admin/inventory"
-                icon={Box}
-                label="Inventory"
-                active={pathname === "/admin/inventory"}
               />
               <SubNavItem
                 to="/admin/categories"
@@ -298,12 +330,6 @@ export default function AdminSidebar() {
                 icon={Bookmark}
                 label="Brands"
                 active={pathname === "/admin/brands"}
-              />
-              <SubNavItem
-                to="/admin/suppliers"
-                icon={Truck}
-                label="Suppliers"
-                active={pathname === "/admin/suppliers"}
               />
             </NavGroup>
           </>

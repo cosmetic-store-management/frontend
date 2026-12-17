@@ -10,6 +10,7 @@ import {
   processRefund,
   approveReturn,
   rejectReturn,
+  createShipment,
 } from "@/admin/services/order.service";
 import type { Order } from "@/admin/types/order";
 import type { OrderFormValues } from "../components/orders/OrderModal";
@@ -160,12 +161,22 @@ export function useOrders(
     onError: (err: any) => handleMutationError(err, "Failed to reject return"),
   });
 
+  const createShipmentMut = useMutation({
+    mutationFn: (id: string) => createShipment(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin", "orders"] });
+      toast.success("Shipment created successfully");
+    },
+    onError: (err: any) => handleMutationError(err, "Failed to create shipment"),
+  });
+
   const submitting =
     updateMut.isPending ||
     cancelMut.isPending ||
     refundMut.isPending ||
     approveReturnMut.isPending ||
-    rejectReturnMut.isPending;
+    rejectReturnMut.isPending ||
+    createShipmentMut.isPending;
 
   const submitEdit = async (orderId: string, values: OrderFormValues) => {
     try {
@@ -226,6 +237,14 @@ export function useOrders(
     submitRefund,
     submitApproveReturn,
     submitRejectReturn,
+    createShipment: async (orderId: string) => {
+      try {
+        await createShipmentMut.mutateAsync(orderId);
+        return true;
+      } catch {
+        return false;
+      }
+    },
     refresh: refetch,
     clearError: () => {}, // No-op
   };

@@ -55,10 +55,11 @@ export function requestReturnOrder(
   orderId: string,
   reason: string,
   images?: string[],
+  items?: { variantId: string; quantity: number }[],
 ) {
-  return apiClient.patch<{ message: string; order: any }>(
-    `/orders/${orderId}/return`,
-    { reason, images },
+  return apiClient.post<{ message: string; order: any }>(
+    "/returns",
+    { orderId, reason, images, items },
   );
 }
 

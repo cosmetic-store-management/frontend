@@ -89,6 +89,7 @@ export function OrderPage() {
     submitRefund,
     submitApproveReturn,
     submitRejectReturn,
+    createShipment,
     clearError,
   } = useOrders(keyword, filter, paymentFilter, dateFrom, dateTo, channelFilter);
 
@@ -542,6 +543,10 @@ export function OrderPage() {
         }
         initialOpenPOSReturn={modal.type === "pos_return"}
         onClose={closeModal}
+        onCreateShipment={async (orderId) => {
+          const success = await createShipment(orderId);
+          if (success) closeModal();
+        }}
         onApproveReturn={async (orderId) => {
           const success = await submitApproveReturn(orderId);
           if (success) closeModal();

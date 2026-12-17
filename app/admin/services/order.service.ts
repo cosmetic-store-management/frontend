@@ -45,6 +45,12 @@ export const updateOrderAdmin = async (orderId: string, payload: any) => {
     .then((res) => res.order);
 };
 
+export const createShipment = async (orderId: string) => {
+  return apiClient
+    .post<{ order: Order }>(`/shipping/orders/${orderId}/create`)
+    .then((res) => res.order);
+};
+
 export const cancelOrder = async (orderId: string) => {
   return apiClient
     .patch<{ message: string; order: Order }>(`/orders/${orderId}/cancel`)

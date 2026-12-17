@@ -55,11 +55,13 @@ export function useRequestReturnOrder() {
       orderId,
       reason,
       images,
+      items,
     }: {
       orderId: string;
       reason: string;
       images?: string[];
-    }) => requestReturnOrder(orderId, reason, images),
+      items: { variantId: string; quantity: number }[];
+    }) => requestReturnOrder(orderId, reason, images, items),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: QK.myOrders() });
     },

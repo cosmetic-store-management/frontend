@@ -12,9 +12,7 @@
 import { useAuthStore } from "@/auth/store/auth.store";
 import { useCartStore } from "@/public/store/cart.store";
 
-const BASE_URL = (
-  import.meta.env.VITE_API_URL || "http://localhost:8000/api"
-).trim();
+const BASE_URL = (import.meta.env.VITE_API_URL || "/api").trim();
 
 /** Default timeout for every request (30 seconds) */
 const REQUEST_TIMEOUT_MS = 30_000;

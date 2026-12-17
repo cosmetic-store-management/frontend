@@ -2,11 +2,13 @@ import { Outlet, useNavigation, useLocation } from "react-router";
 import { useEffect } from "react";
 import Header from "./Header";
 import Footer from "./Footer";
+import { useAppBootstrap } from "@/public/hooks/useAppBootstrap";
 import { useSetting } from "@/public/hooks/useSetting";
 import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { useAuth } from "@/auth/hooks/useAuth";
 import { useFavoriteStore } from "@/public/store/favorite.store";
 import { useToggleFavorite } from "@/public/hooks/useUser";
+import { ShoppingAssistant } from "@/public/components/ai/ShoppingAssistant";
 
 import NProgress from "nprogress";
 import "nprogress/nprogress.css";
@@ -16,6 +18,7 @@ import { AnimatePresence, motion } from "framer-motion";
 NProgress.configure({ showSpinner: false, speed: 400, minimum: 0.2 });
 
 export default function Layout() {
+  useAppBootstrap();
   const { settings } = useSetting();
   const { isLoggedIn } = useAuth();
   const localFavorites = useFavoriteStore((state) => state.itemIds);
@@ -100,6 +103,7 @@ export default function Layout() {
         </ErrorBoundary>
       </main>
       <Footer />
+      <ShoppingAssistant />
     </div>
   );
 }

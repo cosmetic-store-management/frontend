@@ -87,6 +87,7 @@ type OrderDetailProps = {
   onApproveReturn?: (orderId: string) => void;
   onRejectReturn?: (orderId: string, reason: string) => void;
   onPOSReturn?: (orderId: string, returnItems?: any[], returnReason?: string) => Promise<void>;
+  onCreateShipment?: (orderId: string) => Promise<void>;
   initialOpenPOSReturn?: boolean;
 };
 
@@ -99,6 +100,7 @@ export default function OrderDetail({
   onApproveReturn,
   onRejectReturn,
   onPOSReturn,
+  onCreateShipment,
   initialOpenPOSReturn = false,
 }: OrderDetailProps) {
   const [rejectReason, setRejectReason] = useState("");
@@ -296,6 +298,27 @@ export default function OrderDetail({
                       </p>
                     </div>
                   )}
+
+                  {!order.trackingCode &&
+                    onCreateShipment &&
+                    order.channel !== "pos" &&
+                    !["cancelled", "returned"].includes(order.orderStatus) && (
+                      <div className="col-span-2 flex items-center justify-between gap-3 border border-dashed border-brand/40 bg-brand/5 px-4 py-3 rounded-sm">
+                        <div>
+                          <p className="text-xs font-semibold text-ink">Shipment not created</p>
+                          <p className="text-[11px] text-ink-muted mt-0.5">Create a carrier shipment and save the tracking code.</p>
+                        </div>
+                        <Button
+                          type="button"
+                          size="sm"
+                          onClick={() => onCreateShipment(order.id)}
+                          className="shrink-0 bg-brand hover:bg-brand-dark text-white rounded-sm text-xs"
+                        >
+                          <Truck className="w-3.5 h-3.5 mr-1.5" />
+                          Create shipment
+                        </Button>
+                      </div>
+                    )}
 
                   {/* Shipping Information (Only for non-POS orders) */}
                   {!(order.channel === "pos" || order.address?.includes("Sell at counter")) && (

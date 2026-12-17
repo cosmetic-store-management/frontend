@@ -28,11 +28,16 @@ import {
 import {
   usePOSProducts,
   usePOSCheckout,
+  useOpenPOSShift,
+  useOpenPOSShiftMutation,
+  useClosePOSShift,
+  useReconcilePOSShift,
 } from "../hooks/usePOS";
 import { useCustomers } from "../hooks/useCustomer";
 import { useOrderPreview } from "@/public/hooks/useOrder";
 import { useSetting } from "@/public/hooks/useSetting";
 import type { Order } from "@/admin/types/order";
+import { useAuth } from "@/auth/hooks/useAuth";
 
 interface POSProduct {
   id: string; // variantId
@@ -52,6 +57,7 @@ interface CartItem {
 }
 
 export function POSPage() {
+  const { user } = useAuth();
   const { settings = {} as any } = useSetting();
   const [search, setSearch] = useState("");
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -65,12 +71,21 @@ export function POSPage() {
   const [usedPoints, setUsedPoints] = useState(0);
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
   const [lastOrder, setLastOrder] = useState<Order | null>(null);
+  const [openingCash, setOpeningCash] = useState("");
+  const [closingCash, setClosingCash] = useState("");
+  const [shiftCode, setShiftCode] = useState(() => `SHIFT-${new Date().toISOString().slice(0, 10)}`);
+  const [closedShift, setClosedShift] = useState<any>(null);
 
 
 
   // Fetch products
   const { data, isLoading } = usePOSProducts(search);
   const checkoutMutation = usePOSCheckout();
+  const { data: shiftData, isLoading: isShiftLoading } = useOpenPOSShift();
+  const openShiftMutation = useOpenPOSShiftMutation();
+  const closeShiftMutation = useClosePOSShift();
+  const reconcileShiftMutation = useReconcilePOSShift();
+  const activeShift = shiftData?.shift ?? null;
   const { data: customersData } = useCustomers();
   const customersList = customersData?.content ?? [];
 
@@ -309,7 +324,35 @@ export function POSPage() {
   };
 
   return (
-    <div className="flex-1 flex flex-col lg:flex-row gap-5 min-h-0 animate-page-enter">
+    <div className="flex-1 flex flex-col gap-4 min-h-0 animate-page-enter">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-border bg-surface p-4 shadow-ui-soft">
+        <div>
+          <p className="text-sm font-semibold text-ink">POS shift</p>
+          <p className="text-xs text-ink-muted">
+            {isShiftLoading ? "Checking shift..." : activeShift ? `Open: ${activeShift.code}` : "Open a shift before selling"}
+          </p>
+        </div>
+        {activeShift ? (
+          <div className="flex items-center gap-2">
+            <Input className="h-9 w-36" type="number" min="0" placeholder="Actual cash" value={closingCash} onChange={(e) => setClosingCash(e.target.value)} />
+            <Button disabled={!closingCash || closeShiftMutation.isPending} onClick={() => closeShiftMutation.mutate({ id: activeShift.id, actualCash: Number(closingCash) }, { onSuccess: (result) => setClosedShift(result.shift) })} variant="outline" className="h-9">Close shift</Button>
+          </div>
+        ) : (
+          <div className="flex items-center gap-2">
+            <Input className="h-9 w-40" value={shiftCode} onChange={(e) => setShiftCode(e.target.value)} placeholder="Shift code" />
+            <Input className="h-9 w-36" type="number" min="0" placeholder="Opening cash" value={openingCash} onChange={(e) => setOpeningCash(e.target.value)} />
+            <Button disabled={!openingCash || openShiftMutation.isPending} onClick={() => openShiftMutation.mutate({ code: shiftCode, openingCash: Number(openingCash) })} className="h-9">Open shift</Button>
+          </div>
+        )}
+        {closedShift && !activeShift && (
+          <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-border pt-3 text-xs">
+            <span className="text-ink-muted">Expected: <strong>{Number(closedShift.expectedCash ?? 0).toLocaleString("vi-VN")}₫</strong></span>
+            <span className="text-ink-muted">Variance: <strong className={Number(closedShift.variance ?? 0) === 0 ? "text-success" : "text-danger"}>{Number(closedShift.variance ?? 0).toLocaleString("vi-VN")}₫</strong></span>
+            {(user?.role === "owner" || user?.role === "manager") && <Button disabled={reconcileShiftMutation.isPending} onClick={() => reconcileShiftMutation.mutate({ id: closedShift.id })} className="h-8">Confirm reconciliation</Button>}
+          </div>
+        )}
+      </div>
+      <div className={`flex-1 flex flex-col lg:flex-row gap-5 min-h-0 ${!activeShift ? "pointer-events-none opacity-60" : ""}`}>
       {/* Left panel: Products */}
       <div className="flex-1 flex flex-col min-h-125 bg-surface border border-border rounded-sm p-5 shadow-ui-soft">
         {/* Search */}
@@ -369,6 +412,7 @@ export function POSPage() {
           )}
         </div>
       </div>
+    </div>
 
       {/* Cart details & checkout */}
       <div className="w-full lg:w-96 flex flex-col bg-surface border border-border rounded-sm shadow-ui-soft min-h-0">

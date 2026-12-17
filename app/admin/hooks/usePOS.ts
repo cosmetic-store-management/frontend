@@ -4,6 +4,26 @@ import {
   processPOSReturn,
 } from "@/admin/services/order.service";
 import { getAdminProducts } from "@/admin/services/product.service";
+import { closePosShift, getOpenPosShift, openPosShift, reconcilePosShift } from "@/admin/services/pos-shift.service";
+
+export function useOpenPOSShift() {
+  return useQuery({ queryKey: ["pos-shift", "open"], queryFn: getOpenPosShift });
+}
+
+export function useOpenPOSShiftMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({ mutationFn: openPosShift, onSuccess: () => queryClient.invalidateQueries({ queryKey: ["pos-shift", "open"] }) });
+}
+
+export function useClosePOSShift() {
+  const queryClient = useQueryClient();
+  return useMutation({ mutationFn: ({ id, actualCash, closingNote }: { id: string; actualCash: number; closingNote?: string }) => closePosShift(id, { actualCash, closingNote }), onSuccess: () => queryClient.invalidateQueries({ queryKey: ["pos-shift", "open"] }) });
+}
+
+export function useReconcilePOSShift() {
+  const queryClient = useQueryClient();
+  return useMutation({ mutationFn: ({ id, note }: { id: string; note?: string }) => reconcilePosShift(id, note), onSuccess: () => queryClient.invalidateQueries({ queryKey: ["pos-shift", "open"] }) });
+}
 
 export function usePOSProducts(search?: string) {
   return useQuery({
