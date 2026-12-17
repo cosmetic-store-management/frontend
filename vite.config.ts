@@ -9,6 +9,7 @@ export default defineConfig({
     process.env.VITEST ? null : reactRouter(),
     tailwindcss(),
     babel({
+      include: /\.[jt]sx?$/,
       filter: /\.[jt]sx?$/,
       babelConfig: {
         presets: ["@babel/preset-typescript"],
@@ -29,7 +30,8 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      "/api": "http://localhost:3001",
+      "/api/ai": process.env.VITE_DEV_AI_TARGET || "http://localhost:8001",
+      "/api": process.env.VITE_DEV_API_TARGET || "http://localhost:3001",
     },
   },
   build: {
