@@ -121,7 +121,12 @@ export function ErrorBoundary() {
 import { useLanguageStore } from "./store/language.store";
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  const location = useLocation();
+  const isAdminRoute = location.pathname.startsWith("/admin");
+
   React.useEffect(() => {
+    if (isAdminRoute) return;
+
     const initTranslate = () => {
       if ((window as any).google?.translate?.TranslateElement) {
         new (window as any).google.translate.TranslateElement(
@@ -154,11 +159,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
     return () => {
       clearInterval(checkInterval);
     };
-  }, []);
-
-  const location = useLocation();
+  }, [isAdminRoute]);
 
   React.useEffect(() => {
+    if (isAdminRoute) return;
+
     // Re-trigger translation on SPA navigation if language is Vietnamese
     const timer = setTimeout(() => {
       const currentLang = useLanguageStore.getState().language;
@@ -172,10 +177,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
     }, 300);
 
     return () => clearTimeout(timer);
-  }, [location.pathname]);
+  }, [isAdminRoute, location.pathname]);
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      translate={isAdminRoute ? "no" : undefined}
+      suppressHydrationWarning
+    >
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -201,12 +210,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body suppressHydrationWarning>
-        <div id="google_translate_element" style={{ position: "fixed", bottom: "20px", left: "20px", zIndex: 9999 }}></div>
-        <script
-          src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
-          async
-          defer
-        ></script>
+        {!isAdminRoute && (
+          <>
+            <div
+              id="google_translate_element"
+              style={{ position: "fixed", bottom: "20px", left: "20px", zIndex: 9999 }}
+            />
+            <script
+              src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+              async
+              defer
+            />
+          </>
+        )}
         <QueryClientProvider client={queryClient}>
           {children}
         </QueryClientProvider>
