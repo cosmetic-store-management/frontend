@@ -12,7 +12,7 @@ const buttonVariants = cva(
         // Đỏ rượu — nút chính
         default: "bg-brand text-white hover:bg-brand-dark",
         // Đỏ destructive
-        destructive: "bg-danger text-white hover:bg-danger text-white",
+        destructive: "bg-danger text-white hover:bg-danger/90",
         // Viền — nút phụ
         outline:
           "border border-border bg-surface text-ink hover:bg-surface-muted",
@@ -23,7 +23,7 @@ const buttonVariants = cva(
         // Link
         link: "text-brand underline-offset-4 hover:underline p-0 h-auto",
         // Đen — accent button
-        dark: "bg-ink text-white hover:bg-neutral-700",
+        dark: "bg-foreground text-background hover:bg-foreground/90",
       },
       size: {
         default: "h-10 px-4 py-2",

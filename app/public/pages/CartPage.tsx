@@ -189,7 +189,7 @@ export function CartPage() {
 
                 {/* Qty — desktop */}
                 <div className="hidden sm:flex flex-col items-center shrink-0 gap-1">
-                  <div className="flex items-center border border-border rounded-sm h-8 overflow-hidden bg-white">
+                  <div className="flex items-center border border-border rounded-sm h-8 overflow-hidden bg-surface">
                     <button
                       onClick={() =>
                         updateQuantity(

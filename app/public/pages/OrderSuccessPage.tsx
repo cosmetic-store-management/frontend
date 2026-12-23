@@ -297,7 +297,7 @@ export function OrderSuccessPage() {
           </p>
 
           {/* Receipt Card */}
-          <div className="bg-white rounded-sm p-6 shadow-sm border border-border mx-auto max-w-sm mb-10 text-left">
+          <div className="bg-surface rounded-sm p-6 shadow-sm border border-border mx-auto max-w-sm mb-10 text-left">
             <p className="text-xs text-ink-muted font-bold mb-1 uppercase tracking-widest">
               Order Reference
             </p>
@@ -336,7 +336,7 @@ export function OrderSuccessPage() {
             </button>
             <button
               onClick={() => navigate("/")}
-              className="w-full sm:w-auto flex justify-center items-center gap-2 bg-white hover:bg-surface-muted text-ink font-semibold py-3 px-8 rounded-sm transition-all active:scale-[0.99] border border-border"
+              className="w-full sm:w-auto flex justify-center items-center gap-2 bg-surface hover:bg-surface-muted text-ink font-semibold py-3 px-8 rounded-sm transition-all active:scale-[0.99] border border-border"
             >
               <ShoppingBag className="w-4 h-4" />
               Continue Shopping

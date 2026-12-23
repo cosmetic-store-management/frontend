@@ -663,7 +663,7 @@ export function CategoryPage() {
                       className="h-10 rounded-sm bg-surface border-border focus-visible:ring-brand focus-visible:border-brand"
                     />
                     {bannerUrl && (
-                      <div className="relative mt-2 rounded-md overflow-hidden border border-border bg-surface-muted">
+                      <div className="relative mt-2 rounded-sm overflow-hidden border border-border bg-surface-muted">
                         <div className="aspect-3/1 w-full">
                           <img
                             src={bannerUrl}

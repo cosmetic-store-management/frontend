@@ -152,7 +152,7 @@ export function CustomerPointsModal({ open, onClose, customer }: CustomerPointsM
                       <td className="py-2 px-3 text-ink-muted whitespace-nowrap">
                         {new Date(tx.createdAt).toLocaleDateString("en-US")}
                       </td>
-                      <td className={`py-2 px-3 text-center font-bold font-mono ${tx.pointsChanged >= 0 ? "text-emerald-600" : "text-danger"}`}>
+                      <td className={`py-2 px-3 text-center font-bold font-mono ${tx.pointsChanged >= 0 ? "text-success" : "text-danger"}`}>
                         {tx.pointsChanged >= 0 ? `+${tx.pointsChanged}` : tx.pointsChanged}
                       </td>
                       <td className="py-2 px-3 text-ink truncate max-w-[120px]" title={tx.reason}>

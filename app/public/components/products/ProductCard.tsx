@@ -167,7 +167,7 @@ export function ProductCard({
             </div>
           )}
           {isOutOfStock && !isInactive && (
-            <div className="absolute inset-0 flex items-center justify-center bg-white/60">
+            <div className="absolute inset-0 flex items-center justify-center bg-surface/60">
               <span className="bg-foreground text-white text-xs font-bold px-3 py-1.5 uppercase tracking-wider rounded-sm">
                 Sold Out
               </span>
@@ -256,7 +256,7 @@ export function ProductCard({
 
         {/* Out of stock overlay */}
         {isOutOfStock && !isInactive && (
-          <div className="absolute inset-0 flex items-center justify-center bg-white/60 backdrop-blur-[2px]">
+          <div className="absolute inset-0 flex items-center justify-center bg-surface/60 backdrop-blur-[2px]">
             <span className="bg-foreground text-white text-xs font-bold px-3 py-1.5 uppercase tracking-wider rounded-sm">
               Out of stock
             </span>

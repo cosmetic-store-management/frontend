@@ -34,7 +34,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
             "group border border-border bg-surface text-ink  rounded-sm text-sm font-medium",
           description: "text-ink-muted text-xs",
           success: "!text-success !border-success",
-          error: "!text-danger !border-border",
+          error: "!text-danger !border-danger",
           warning: "!text-warning !border-warning",
           actionButton: "bg-brand text-white rounded-sm text-xs px-3 py-1",
           cancelButton:

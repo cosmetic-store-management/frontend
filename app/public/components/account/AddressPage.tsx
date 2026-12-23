@@ -127,7 +127,7 @@ export function AddressPage() {
                   setValue("ward", "");
                 }}
               >
-                <SelectTrigger className="w-full h-9 text-sm bg-white">
+                <SelectTrigger className="w-full h-9 text-sm bg-surface">
                   <SelectValue placeholder="-- Select province/city --" />
                 </SelectTrigger>
                 <SelectContent side="bottom">
@@ -163,7 +163,7 @@ export function AddressPage() {
                   setValue("ward", "");
                 }}
               >
-                <SelectTrigger className="w-full h-9 text-sm bg-white">
+                <SelectTrigger className="w-full h-9 text-sm bg-surface">
                   <SelectValue
                     placeholder={
                       vn.districtLoading
@@ -200,7 +200,7 @@ export function AddressPage() {
                 disabled={vn.wardLoading || vn.wards.length === 0}
                 onValueChange={(v) => field.onChange(v)}
               >
-                <SelectTrigger className="w-full h-9 text-sm bg-white">
+                <SelectTrigger className="w-full h-9 text-sm bg-surface">
                   <SelectValue
                     placeholder={
                       vn.wardLoading ? "Loading..." : "-- Select ward --"
@@ -235,7 +235,7 @@ export function AddressPage() {
               {...field}
               type="text"
               placeholder="Ex: 123 Nguyen Hue"
-              className="h-9 text-sm bg-white"
+              className="h-9 text-sm bg-surface"
             />
           )}
         />

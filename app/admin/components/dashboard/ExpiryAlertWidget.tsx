@@ -9,10 +9,10 @@ const SEVERITY_BADGE: Record<
   ExpiringBatchAlertItem["severity"],
   { label: string; className: string }
 > = {
-  expired: { label: "Hết hạn", className: "bg-red-100 text-red-700" },
+  expired: { label: "Hết hạn", className: "bg-danger/10 text-danger" },
   critical_30d: { label: "≤ 30 ngày", className: "bg-orange-100 text-orange-700" },
-  warning_60d: { label: "≤ 60 ngày", className: "bg-amber-100 text-amber-700" },
-  notice_90d: { label: "≤ 90 ngày", className: "bg-blue-100 text-blue-700" },
+  warning_60d: { label: "≤ 60 ngày", className: "bg-warning/10 text-warning" },
+  notice_90d: { label: "≤ 90 ngày", className: "bg-info/10 text-info" },
 };
 
 export function ExpiryAlertWidget({ days = 90 }: { days?: number }) {
@@ -34,21 +34,21 @@ export function ExpiryAlertWidget({ days = 90 }: { days?: number }) {
 
   return (
     <div className="bg-surface border border-border rounded-sm p-5 space-y-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <AlertTriangle className="w-5 h-5 text-amber-600" />
+          <AlertTriangle className="w-5 h-5 text-warning shrink-0" />
           <h3 className="text-base font-semibold text-ink">
             Cảnh báo lô mỹ phẩm sắp hết hạn ({data.daysWindow} ngày)
           </h3>
         </div>
-        <div className="flex items-center gap-2 text-xs">
-          <span className="px-2 py-0.5 rounded-sm bg-red-100 text-red-700 font-medium">
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="px-2 py-0.5 rounded-sm bg-danger/10 text-danger font-medium">
             Hết hạn: {data.summary.expired}
           </span>
           <span className="px-2 py-0.5 rounded-sm bg-orange-100 text-orange-700 font-medium">
             ≤30d: {data.summary.critical30d}
           </span>
-          <span className="px-2 py-0.5 rounded-sm bg-amber-100 text-amber-700 font-medium">
+          <span className="px-2 py-0.5 rounded-sm bg-warning/10 text-warning font-medium">
             Rủi ro: {data.summary.totalAtRiskValue.toLocaleString("vi-VN")}₫
           </span>
         </div>

@@ -14,7 +14,7 @@ export default function ProductDetailImage({
           <img
             src={imageUrl}
             alt={name}
-            className="w-full h-auto object-contain shadow-sm rounded-md bg-white border border-border"
+            className="w-full h-auto object-contain shadow-sm rounded-sm bg-surface border border-border"
           />
         ) : (
           <p className="text-ink-muted text-sm">{"No image available"}</p>

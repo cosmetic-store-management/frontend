@@ -151,10 +151,10 @@ export function VoucherCard({ voucher }: VoucherCardProps) {
     >
       {/* Notch decoration */}
       <div
-        className={`absolute top-1/2 -left-px w-2 h-4 rounded-r-full -translate-y-1/2 border border-l-0 ${isDisabled ? "bg-surface border-border" : "bg-white border-brand/20"}`}
+        className={`absolute top-1/2 -left-px w-2 h-4 rounded-r-full -translate-y-1/2 border border-l-0 ${isDisabled ? "bg-surface border-border" : "bg-surface border-brand/20"}`}
       />
       <div
-        className={`absolute top-1/2 -right-px w-2 h-4 rounded-l-full -translate-y-1/2 border border-r-0 ${isDisabled ? "bg-surface border-border" : "bg-white border-brand/20"}`}
+        className={`absolute top-1/2 -right-px w-2 h-4 rounded-l-full -translate-y-1/2 border border-r-0 ${isDisabled ? "bg-surface border-border" : "bg-surface border-brand/20"}`}
       />
 
       <div className="p-4">
@@ -205,7 +205,7 @@ export function VoucherCard({ voucher }: VoucherCardProps) {
           {status !== "pending" && (
             <span
               className={`text-[11px] flex items-center gap-1.5 font-medium ${status === "expired" || status === "used"
-                  ? "text-red-400"
+                  ? "text-danger"
                   : isFomo
                     ? "text-danger"
                     : "text-ink-muted"

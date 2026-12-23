@@ -340,7 +340,7 @@ export function ProductPage() {
                             <img
                               src={item.imageUrl}
                               alt={item.name}
-                              className="h-10 w-10 shrink-0 object-cover rounded-sm border border-border bg-white"
+                              className="h-10 w-10 shrink-0 object-cover rounded-sm border border-border bg-surface"
                             />
                             <div className="min-w-0 flex-1">
                               <button
@@ -384,7 +384,7 @@ export function ProductPage() {
                             <img
                               src={item.brand.imageUrl}
                               alt={item.brandName}
-                              className="h-6 w-6 rounded-sm object-contain border border-border shrink-0 bg-white p-0.5"
+                              className="h-6 w-6 rounded-sm object-contain border border-border shrink-0 bg-surface p-0.5"
                             />
                           )}
                           <span className="block truncate text-sm font-medium text-ink">

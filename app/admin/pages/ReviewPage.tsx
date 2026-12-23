@@ -413,12 +413,12 @@ export function ReviewPage() {
             className="space-y-4 mt-2"
           >
             {submitError && (
-              <div className="p-3 bg-danger/10 border border-danger/20 text-danger text-sm rounded-md">
+              <div className="p-3 bg-danger/10 border border-danger/20 text-danger text-sm rounded-sm">
                 {submitError}
               </div>
             )}
 
-            <div className="bg-surface-soft p-3 rounded-md border border-border/50 text-sm">
+            <div className="bg-surface-soft p-3 rounded-sm border border-border/50 text-sm">
               <p className="font-semibold text-ink">{replyModal?.userName}</p>
               <div className="flex gap-0.5 my-1">
                 {replyModal && renderStars(replyModal.rating)}
@@ -444,7 +444,7 @@ export function ReviewPage() {
                     id="replyText"
                     rows={4}
                     placeholder="Enter your reply here (E.g. Thank you for your support...)"
-                    className="w-full resize-none rounded-md border border-border bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-brand"
+                    className="w-full resize-none rounded-sm border border-border bg-surface px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-brand"
                   />
                 )}
               />

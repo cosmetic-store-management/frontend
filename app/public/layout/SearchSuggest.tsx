@@ -52,7 +52,7 @@ export default function SearchSuggest() {
     <div className="relative w-full" ref={containerRef}>
       <form
         onSubmit={handleSearch}
-        className="flex items-center w-full relative h-9 bg-muted/60 rounded-sm border border-border/80 hover:border-brand/40 focus-within:border-brand focus-within:bg-white transition-all duration-200"
+        className="flex items-center w-full relative h-9 bg-muted/60 rounded-sm border border-border/80 hover:border-brand/40 focus-within:border-brand focus-within:bg-surface transition-all duration-200"
       >
         <input
           type="text"
@@ -73,7 +73,7 @@ export default function SearchSuggest() {
 
       {/* Suggestion Panel */}
       {showPanel && (
-        <div className="absolute top-full mt-1 left-0 w-full min-w-[500px] bg-white border border-border/80 shadow-2xl rounded-sm z-50 overflow-hidden">
+        <div className="absolute top-full mt-1 left-0 w-full sm:min-w-[500px] max-w-[calc(100vw-2rem)] bg-surface border border-border/80 shadow-ui-soft rounded-sm z-50 overflow-hidden">
           {!isTyping ? (
             // Default Suggestions (No search term)
             <div className="p-4 space-y-6">
@@ -103,7 +103,7 @@ export default function SearchSuggest() {
               {/* Featured Brands */}
               <div>
                 <h4 className="text-sm font-bold text-ink mb-3">Outstanding brand</h4>
-                <div className="grid grid-cols-5 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                   {featuredBrands.map((brand) => (
                     <Link
                       key={brand.id || (brand as any)._id}
@@ -156,7 +156,7 @@ export default function SearchSuggest() {
                       onClick={() => setIsFocused(false)}
                       className="flex items-center gap-3 p-2 hover:bg-surface-soft transition-colors rounded-sm group"
                     >
-                      <div className="w-12 h-12 shrink-0 border border-border/50 rounded-sm bg-white overflow-hidden">
+                      <div className="w-12 h-12 shrink-0 border border-border/50 rounded-sm bg-surface overflow-hidden">
                         <img 
                           src={product.imageUrl || "/placeholder.jpg"} 
                           alt={product.name} 

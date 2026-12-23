@@ -1,6 +1,5 @@
 import { FormEvent, useEffect, useState } from "react";
-import { Bot, Check, Headset, MessageCircle, Phone, Send, ShoppingBag, X } from "lucide-react";
-import { toast } from "sonner";
+import { ArrowUp, Bot, Check, RefreshCw, ShoppingBag, X } from "lucide-react";
 import { useAuthStore } from "@/auth/store/auth.store";
 import { addCartItemAPI } from "@/public/services/cart.service";
 
@@ -42,23 +41,15 @@ const QUICK_PROMPTS = [
   "Gợi ý routine cho da dầu",
 ];
 
-const SUPPORT_CHANNELS = [
-  { label: "Zalo OA", detail: "Chat trực tiếp", icon: "zalo" },
-  { label: "Facebook Messenger", detail: "Nhắn tin fanpage", icon: "messenger" },
-  { label: "Hotline", detail: "Tổng đài hỗ trợ", icon: "phone" },
-] as const;
-
 export function ShoppingAssistant() {
   const [conversationId, setConversationId] = useState("");
   const [open, setOpen] = useState(false);
-  const [contactOpen, setContactOpen] = useState(false);
   const [message, setMessage] = useState("");
   const [entries, setEntries] = useState<ChatEntry[]>([]);
   const [loading, setLoading] = useState(false);
   const [confirmingKey, setConfirmingKey] = useState<string | null>(null);
   const [confirmedKeys, setConfirmedKeys] = useState<Record<string, boolean>>({});
   const [actionError, setActionError] = useState<Record<string, string>>({});
-  const [feedback, setFeedback] = useState<Record<string, number>>({});
 
   useEffect(() => {
     const key = "cosmetic-shop-ai-conversation";
@@ -139,34 +130,48 @@ export function ShoppingAssistant() {
     }
   }
 
-  async function sendFeedback(key: string, conversationId: string, rating: 1 | -1) {
-    if (feedback[key]) return;
-    try {
-      const res = await fetch("/api/ai/feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ conversation_id: conversationId, rating }),
-      });
-      if (!res.ok) throw new Error("feedback_failed");
-      setFeedback((current) => ({ ...current, [key]: rating }));
-    } catch {
-      // Feedback is best-effort and must never interrupt shopping.
-    }
+  function resetConversation() {
+    setEntries([]);
+    setConversationId("");
+    setConfirmedKeys({});
+    setActionError({});
   }
 
   return (
     <>
       {open && (
-        <section className="fixed bottom-34 right-5 z-50 flex h-[min(560px,calc(100vh-10rem))] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-md bg-surface shadow-2xl ring-1 ring-black/5">
+        <section className="fixed bottom-20 right-5 z-50 flex h-[min(580px,calc(100vh-6.5rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-sm bg-surface shadow-ui-soft border border-border">
           <header className="flex items-center justify-between bg-brand px-4 py-3 text-white">
-            <p className="text-sm font-semibold">Beauty Assistant</p>
-            <button
-              aria-label="Đóng trợ lý"
-              onClick={() => setOpen(false)}
-              className="rounded-sm p-1 text-white/85 transition hover:bg-white/15 hover:text-white"
-            >
-              <X size={18} />
-            </button>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="h-7 w-7 shrink-0 overflow-hidden rounded-full">
+                <img
+                  src="/logo.png"
+                  alt="GlowUp"
+                  className="h-full w-full scale-150 object-cover"
+                />
+              </div>
+              <p className="text-sm font-semibold truncate">GlowUp AI Assistant</p>
+            </div>
+            <div className="flex items-center gap-1 shrink-0">
+              {entries.length > 0 && (
+                <button
+                  type="button"
+                  title="Cuộc trò chuyện mới"
+                  aria-label="Cuộc trò chuyện mới"
+                  onClick={resetConversation}
+                  className="rounded-sm p-1 text-white/85 transition hover:bg-white/15 hover:text-white"
+                >
+                  <RefreshCw size={16} />
+                </button>
+              )}
+              <button
+                aria-label="Đóng trợ lý"
+                onClick={() => setOpen(false)}
+                className="rounded-sm p-1 text-white/85 transition hover:bg-white/15 hover:text-white"
+              >
+                <X size={18} />
+              </button>
+            </div>
           </header>
 
           <div className="flex-1 space-y-2.5 overflow-y-auto p-3 text-sm">
@@ -194,7 +199,7 @@ export function ShoppingAssistant() {
               if (entry.role === "user") {
                 return (
                   <div key={`user-${index}`} className="flex justify-end">
-                    <div className="max-w-[85%] rounded-sm bg-brand px-3 py-2 text-white">
+                    <div className="max-w-[85%] rounded-sm bg-brand px-3 py-2 text-white selection:bg-white/25 selection:text-white">
                       {entry.text}
                     </div>
                   </div>
@@ -204,29 +209,33 @@ export function ShoppingAssistant() {
               const feedbackKey = `${item.conversation_id}-${index}`;
               return (
                 <div key={feedbackKey} className="space-y-2">
-                  <div className="rounded-sm bg-surface-soft p-3 text-ink">{item.message}</div>
+                  <div className="flex items-start gap-2">
+                    <div className="mt-0.5 h-6 w-6 shrink-0 overflow-hidden rounded-full border border-border">
+                      <img
+                        src="/logo.png"
+                        alt="GlowUp"
+                        className="h-full w-full scale-150 object-cover"
+                      />
+                    </div>
+                    <div className="rounded-sm bg-surface-soft p-3 text-ink">{item.message}</div>
+                  </div>
                   {item.mode === "sequence" && (
                     <div className="text-[11px] text-ink-muted">Đang xử lý theo từng bước để bảo vệ giỏ hàng của bạn.</div>
                   )}
-                  <div className="flex items-center gap-2 text-[11px] text-ink-muted">
-                    <span>Phản hồi câu trả lời:</span>
-                    <button
-                      type="button"
-                      disabled={Boolean(feedback[feedbackKey])}
-                      onClick={() => void sendFeedback(feedbackKey, item.conversation_id, 1)}
-                      className="rounded px-1.5 py-0.5 hover:bg-brand-light disabled:opacity-60"
-                    >
-                      Hữu ích
-                    </button>
-                    <button
-                      type="button"
-                      disabled={Boolean(feedback[feedbackKey])}
-                      onClick={() => void sendFeedback(feedbackKey, item.conversation_id, -1)}
-                      className="rounded px-1.5 py-0.5 hover:bg-brand-light disabled:opacity-60"
-                    >
-                      Chưa hữu ích
-                    </button>
-                  </div>
+                  {item.intent === "greeting" && index === entries.length - 1 && (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {QUICK_PROMPTS.map((prompt) => (
+                        <button
+                          key={prompt}
+                          type="button"
+                          onClick={() => void sendMessage(prompt)}
+                          className="rounded-sm border border-border bg-surface px-2.5 py-1.5 text-xs text-ink transition hover:border-brand hover:bg-brand-light hover:text-brand"
+                        >
+                          {prompt}
+                        </button>
+                      ))}
+                    </div>
+                  )}
                   {item.products.map((product) => (
                     <div key={product.product_id} className="rounded-sm bg-surface-soft/70 p-3">
                       <p className="font-medium text-ink">{product.name}</p>
@@ -268,94 +277,49 @@ export function ShoppingAssistant() {
                 </div>
               );
             })}
-            {loading && <div className="text-xs text-ink-muted">Đang tìm sản phẩm…</div>}
+            {loading && (
+              <div className="flex items-center gap-2">
+                <div className="h-6 w-6 shrink-0 overflow-hidden rounded-full border border-border">
+                  <img src="/logo.png" alt="GlowUp" className="h-full w-full scale-150 object-cover" />
+                </div>
+                <div className="inline-flex items-center gap-1 rounded-sm bg-surface-soft px-3 py-2.5">
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-muted [animation-delay:-0.3s]" />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-muted [animation-delay:-0.15s]" />
+                  <span className="h-1.5 w-1.5 animate-bounce rounded-full bg-ink-muted" />
+                </div>
+              </div>
+            )}
           </div>
 
-          <form onSubmit={submit} className="flex gap-2 p-3 pt-2">
-            <input
-              value={message}
-              onChange={(event) => setMessage(event.target.value)}
-              placeholder="Hỏi về sản phẩm…"
-              className="min-w-0 flex-1 rounded-sm bg-surface-soft px-3 py-2 text-sm text-ink outline-none ring-1 ring-transparent transition focus:bg-surface focus:ring-brand"
-            />
-            <button
-              aria-label="Gửi tin nhắn"
-              className="rounded-sm bg-brand px-3 text-white transition hover:bg-brand-dark disabled:opacity-50"
-              disabled={loading}
-            >
-              <Send size={16} />
-            </button>
+          <form onSubmit={submit} className="p-3 pt-2">
+            <div className="flex items-center gap-2 rounded-sm border border-border bg-surface-soft px-3 py-1.5 transition focus-within:border-brand focus-within:bg-surface">
+              <input
+                value={message}
+                onChange={(event) => setMessage(event.target.value)}
+                placeholder="Nhập tin nhắn…"
+                className="min-w-0 flex-1 bg-transparent text-sm text-ink outline-none placeholder:text-ink-muted"
+              />
+              <button
+                aria-label="Gửi tin nhắn"
+                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-sm bg-brand text-white transition hover:bg-brand-dark disabled:opacity-50"
+                disabled={loading}
+              >
+                <ArrowUp size={15} />
+              </button>
+            </div>
           </form>
         </section>
       )}
 
-      {contactOpen && (
-        <div className="fixed bottom-20 right-20 z-50 w-60 overflow-hidden rounded-md bg-surface p-2 shadow-2xl ring-1 ring-black/10">
-          <div className="flex items-center justify-between px-2 py-1.5">
-            <p className="text-xs font-semibold text-ink">Liên hệ cửa hàng</p>
-            <button
-              type="button"
-              aria-label="Đóng kênh liên hệ"
-              onClick={() => setContactOpen(false)}
-              className="rounded-sm p-0.5 text-ink-muted transition hover:text-ink"
-            >
-              <X size={14} />
-            </button>
-          </div>
-          <div className="space-y-1">
-            {SUPPORT_CHANNELS.map((channel) => (
-              <button
-                key={channel.label}
-                type="button"
-                onClick={() => {
-                  setContactOpen(false);
-                  toast.info(`${channel.label} sắp ra mắt. Bạn có thể hỏi Beauty Assistant trước nhé!`);
-                }}
-                className="flex w-full items-center gap-2.5 rounded-sm px-2.5 py-2 text-left text-xs transition hover:bg-brand-light"
-              >
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-surface-soft text-brand">
-                  {channel.icon === "phone" ? <Phone size={14} /> : <MessageCircle size={14} />}
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-medium text-ink">{channel.label}</span>
-                  <span className="block text-[11px] text-ink-muted">{channel.detail}</span>
-                </span>
-                <span className="shrink-0 rounded-sm bg-surface-soft px-1.5 py-0.5 text-[10px] font-medium text-ink-muted">
-                  Sắp ra mắt
-                </span>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-2.5">
-        <button
-          type="button"
-          title="Liên hệ cửa hàng"
-          aria-label="Liên hệ cửa hàng"
-          onClick={() => {
-            setContactOpen((value) => !value);
-            setOpen(false);
-          }}
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-surface text-ink shadow-lg ring-1 ring-black/10 transition hover:scale-105 hover:text-brand"
-        >
-          <Headset size={20} />
-        </button>
-
-        <button
-          type="button"
-          title="Beauty Assistant"
-          aria-label="Mở Beauty Assistant"
-          onClick={() => {
-            setOpen((value) => !value);
-            setContactOpen(false);
-          }}
-          className="flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white shadow-xl transition hover:scale-105 hover:bg-brand-dark"
-        >
-          <Bot size={22} />
-        </button>
-      </div>
+      <button
+        type="button"
+        title="GlowUp AI Assistant"
+        aria-label="Mở GlowUp AI Assistant"
+        onClick={() => setOpen((value) => !value)}
+        className="fixed bottom-5 right-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-brand text-white shadow-ui-soft transition hover:scale-105 hover:bg-brand-dark"
+      >
+        <Bot size={22} />
+      </button>
     </>
   );
 }

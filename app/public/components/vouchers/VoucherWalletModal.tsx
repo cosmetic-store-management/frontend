@@ -64,8 +64,8 @@ export function VoucherWalletModal({
                 )}
               >
                 {/* Dấu cắt (Ticket notch) */}
-                <div className="absolute left-[-6px] top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full border-r border-border" />
-                <div className="absolute right-[-6px] top-1/2 -translate-y-1/2 w-3 h-3 bg-white rounded-full border-l border-border" />
+                <div className="absolute left-[-6px] top-1/2 -translate-y-1/2 w-3 h-3 bg-surface rounded-full border-r border-border" />
+                <div className="absolute right-[-6px] top-1/2 -translate-y-1/2 w-3 h-3 bg-surface rounded-full border-l border-border" />
 
                 {/* Phần thông tin */}
                 <div className="flex-1 min-w-0">

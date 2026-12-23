@@ -55,7 +55,7 @@ const CheckoutForm = ({
     <form onSubmit={handleSubmit} className="space-y-6">
       <PaymentElement />
       {errorMessage && (
-        <div className="text-danger text-sm font-medium bg-danger/10 p-3 rounded-md">
+        <div className="text-danger text-sm font-medium bg-danger/10 p-3 rounded-sm">
           {errorMessage}
         </div>
       )}

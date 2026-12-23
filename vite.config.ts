@@ -31,7 +31,7 @@ export default defineConfig({
   },
   server: {
     proxy: {
-      "/api/ai": process.env.VITE_DEV_AI_TARGET || "http://localhost:8001",
+      // "/api/ai": process.env.VITE_DEV_AI_TARGET || "http://localhost:8001",
       "/api": process.env.VITE_DEV_API_TARGET || "http://localhost:3001",
     },
   },

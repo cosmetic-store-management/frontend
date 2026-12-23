@@ -127,24 +127,24 @@
 }
 
 .dark {
-  --background: var(--zinc-950);
-  --foreground: var(--zinc-50);
-  --card: var(--zinc-950);
-  --card-foreground: var(--zinc-50);
-  --popover: var(--zinc-950);
-  --popover-foreground: var(--zinc-50);
+  --background: var(--neutral-950);
+  --foreground: var(--neutral-50);
+  --card: var(--neutral-950);
+  --card-foreground: var(--neutral-50);
+  --popover: var(--neutral-950);
+  --popover-foreground: var(--neutral-50);
   --primary: var(--red-500);
   --primary-foreground: #ffffff;
-  --secondary: var(--zinc-900);
-  --secondary-foreground: var(--zinc-50);
-  --muted: var(--zinc-900);
-  --muted-foreground: #a1a1aa; /* zinc-400 */
-  --accent: var(--zinc-900);
-  --accent-foreground: var(--zinc-50);
+  --secondary: var(--neutral-900);
+  --secondary-foreground: var(--neutral-50);
+  --muted: var(--neutral-900);
+  --muted-foreground: var(--neutral-400);
+  --accent: var(--neutral-900);
+  --accent-foreground: var(--neutral-50);
   --destructive: #991b1b;
   --destructive-foreground: #fafafa;
-  --border: var(--zinc-800);
-  --input: var(--zinc-800);
+  --border: var(--neutral-800);
+  --input: var(--neutral-800);
   --ring: var(--red-500);
 
   --shadow-interactive: 0 0 0 1px var(--red-700);
@@ -185,7 +185,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary transition-colors duration-300;
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary transition-colors duration-300 overflow-x-hidden;
   }
   a {
     @apply transition-colors duration-200;
@@ -267,7 +267,7 @@
     @apply inline-flex items-center justify-center font-bold rounded-sm px-2 py-0.5 text-[10px] tracking-wider uppercase bg-accent-peach-500 text-white;
   }
   .badge-premium {
-    @apply inline-flex items-center justify-center font-bold rounded-sm px-2 py-0.5 text-[10px] tracking-wider uppercase bg-[#d97706] text-white;
+    @apply inline-flex items-center justify-center font-bold rounded-sm px-2 py-0.5 text-[10px] tracking-wider uppercase bg-warning text-white;
   }
   .badge-outline {
     @apply inline-flex items-center justify-center font-bold rounded-sm px-2 py-0.5 text-[10px] tracking-wider uppercase border border-border text-muted-foreground bg-card;
@@ -588,6 +588,84 @@
     -ms-overflow-style: none;
     scrollbar-width: none;
   }
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: var(--muted-foreground);
+  }
+}
+
+/* ── Radix UI / Overlay Enter & Exit Animations ── */
+@keyframes ui-enter {
+  from {
+    opacity: var(--tw-enter-opacity, 1);
+    transform: translate3d(
+        var(--tw-enter-translate-x, 0),
+        var(--tw-enter-translate-y, 0),
+        0
+      )
+      scale3d(
+        var(--tw-enter-scale, 1),
+        var(--tw-enter-scale, 1),
+        var(--tw-enter-scale, 1)
+      );
+  }
+}
+
+@keyframes ui-exit {
+  to {
+    opacity: var(--tw-exit-opacity, 1);
+    transform: translate3d(
+        var(--tw-exit-translate-x, 0),
+        var(--tw-exit-translate-y, 0),
+        0
+      )
+      scale3d(
+        var(--tw-exit-scale, 1),
+        var(--tw-exit-scale, 1),
+        var(--tw-exit-scale, 1)
+      );
+  }
+}
+
+.animate-in {
+  animation: ui-enter 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animate-out {
+  animation: ui-exit 120ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fade-in-0 {
+  --tw-enter-opacity: 0;
+}
+.fade-out-0 {
+  --tw-exit-opacity: 0;
+}
+.zoom-in-95 {
+  --tw-enter-scale: 0.95;
+}
+.zoom-out-95 {
+  --tw-exit-scale: 0.95;
+}
+.slide-in-from-top-2 {
+  --tw-enter-translate-y: -0.5rem;
+}
+.slide-in-from-bottom-2 {
+  --tw-enter-translate-y: 0.5rem;
+}
+.slide-in-from-left-2 {
+  --tw-enter-translate-x: -0.5rem;
+}
+.slide-in-from-right-2 {
+  --tw-enter-translate-x: 0.5rem;
 }
 /* Hide Google Translate top banner completely */
 body {

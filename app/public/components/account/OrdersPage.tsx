@@ -224,7 +224,7 @@ export function OrdersPage() {
             return (
               <div
                 key={order.id}
-                className="border border-border rounded-sm bg-white overflow-hidden transition-shadow hover:"
+                className="border border-border rounded-sm bg-surface overflow-hidden transition-shadow hover:shadow-ui-card"
               >
                 {/* ── Card summary — click to toggle ── */}
                 <button
@@ -322,7 +322,7 @@ export function OrdersPage() {
                         <MapPin className="w-3 h-3 text-brand" /> Shipping
                         Address
                       </p>
-                      <div className="bg-white border border-border/60 rounded-sm px-3 py-2.5">
+                      <div className="bg-surface border border-border/60 rounded-sm px-3 py-2.5">
                         <p className="text-sm font-semibold text-ink">
                           {order.receiverName} · {order.phone}
                         </p>
@@ -349,7 +349,7 @@ export function OrdersPage() {
                       <p className="text-[10px] font-bold text-ink-muted uppercase tracking-wider mb-2 flex items-center gap-1">
                         <CreditCard className="w-3 h-3 text-brand" /> Payment
                       </p>
-                      <div className="bg-white border border-border/60 rounded-sm px-3 py-2.5 space-y-1.5">
+                      <div className="bg-surface border border-border/60 rounded-sm px-3 py-2.5 space-y-1.5">
                         <div className="flex justify-between items-center">
                           <span className="text-xs text-ink-muted">Method</span>
                           <span className="text-xs font-medium text-ink">
@@ -388,7 +388,7 @@ export function OrdersPage() {
                     </div>
 
                     {/* Tóm tắt giá */}
-                    <div className="bg-white border border-border/60 rounded-sm px-3 py-3 space-y-2">
+                    <div className="bg-surface border border-border/60 rounded-sm px-3 py-3 space-y-2">
                       <div className="flex justify-between text-xs text-ink-muted">
                         <span>Subtotal</span>
                         <span>
@@ -436,7 +436,7 @@ export function OrdersPage() {
                           <div className="flex gap-2">
                             <button
                               onClick={() => setConfirmCancelId(null)}
-                              className="flex-1 border border-border text-ink-muted text-sm py-2 rounded-sm hover:bg-white transition-colors"
+                              className="flex-1 border border-border text-ink-muted text-sm py-2 rounded-sm hover:bg-surface-soft transition-colors"
                             >
                               No
                             </button>
@@ -474,7 +474,7 @@ export function OrdersPage() {
                               <p className="text-xs text-ink font-medium">
                                 Select items and quantities to return:
                               </p>
-                              <div className="space-y-2 rounded-sm border border-border/60 bg-white p-2">
+                              <div className="space-y-2 rounded-sm border border-border/60 bg-surface p-2">
                                 {(order.items ?? []).map((item: any) => (
                                   <div key={item.variantId} className="flex items-center justify-between gap-2 text-xs">
                                     <span className="min-w-0 truncate text-ink">{item.productName} · {item.variantName} (max {item.quantity})</span>
@@ -509,7 +509,7 @@ export function OrdersPage() {
                               <div className="flex gap-2">
                                 <button
                                   onClick={() => setReturnOrderId(null)}
-                                  className="flex-1 border border-border text-ink-muted text-sm py-2 rounded-sm hover:bg-white transition-colors"
+                                  className="flex-1 border border-border text-ink-muted text-sm py-2 rounded-sm hover:bg-surface-soft transition-colors"
                                 >
                                   Cancel
                                 </button>

@@ -277,7 +277,7 @@ export function ReportPage() {
             </ResponsiveContainer>
           </div>
         ) : (
-          <div className="h-80 flex flex-col items-center justify-center text-ink-muted bg-surface-soft/50 rounded-lg border border-dashed border-border">
+          <div className="h-80 flex flex-col items-center justify-center text-ink-muted bg-surface-soft/50 rounded-sm border border-dashed border-border">
             <p className="text-sm">No revenue data available</p>
           </div>
         )}
@@ -337,7 +337,7 @@ export function ReportPage() {
                 </ResponsiveContainer>
               </div>
             ) : (
-              <div className="h-72 flex flex-col items-center justify-center text-ink-muted bg-surface-soft/50 rounded-lg border border-dashed border-border">
+              <div className="h-72 flex flex-col items-center justify-center text-ink-muted bg-surface-soft/50 rounded-sm border border-dashed border-border">
                 <p className="text-sm">No sales data available</p>
               </div>
             )}
@@ -399,7 +399,7 @@ export function ReportPage() {
                     </ResponsiveContainer>
                   </div>
                 ) : (
-                  <div className="h-64 flex flex-col items-center justify-center text-ink-muted bg-surface-soft/50 rounded-lg border border-dashed border-border">
+                  <div className="h-64 flex flex-col items-center justify-center text-ink-muted bg-surface-soft/50 rounded-sm border border-dashed border-border">
                     <p className="text-sm">No sales data available</p>
                   </div>
                 )}
@@ -508,7 +508,7 @@ export function ReportPage() {
                 </ResponsiveContainer>
               </div>
             ) : (
-              <div className="h-72 flex flex-col items-center justify-center text-ink-muted bg-surface-soft/50 rounded-lg border border-dashed border-border">
+              <div className="h-72 flex flex-col items-center justify-center text-ink-muted bg-surface-soft/50 rounded-sm border border-dashed border-border">
                 <Package className="w-8 h-8 opacity-20 mb-2" />
                 <p className="text-sm">No order data available</p>
               </div>
@@ -571,7 +571,7 @@ export function ReportPage() {
                 </ResponsiveContainer>
               </div>
             ) : (
-              <div className="h-72 flex flex-col items-center justify-center text-ink-muted bg-surface-soft/50 rounded-lg border border-dashed border-border">
+              <div className="h-72 flex flex-col items-center justify-center text-ink-muted bg-surface-soft/50 rounded-sm border border-dashed border-border">
                 <p className="text-sm">No payment data available</p>
               </div>
             )}
@@ -630,7 +630,7 @@ export function ReportPage() {
               </ResponsiveContainer>
             </div>
           ) : (
-            <div className="h-72 flex flex-col items-center justify-center text-ink-muted bg-surface-soft/50 rounded-lg border border-dashed border-border">
+            <div className="h-72 flex flex-col items-center justify-center text-ink-muted bg-surface-soft/50 rounded-sm border border-dashed border-border">
               <Ticket className="w-8 h-8 opacity-20 mb-2" />
               <p className="text-sm">No voucher data available</p>
             </div>

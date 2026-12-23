@@ -322,7 +322,7 @@ export default function LoginPage() {
               </a>
               <a
                 href={`${import.meta.env.VITE_API_URL}/auth/google`}
-                className="h-11 rounded-sm border border-border flex items-center justify-center gap-2.5 text-sm font-medium text-foreground transition-all duration-150 hover:bg-muted/60 hover:border-red-300/50"
+                className="h-11 rounded-sm border border-border flex items-center justify-center gap-2.5 text-sm font-medium text-foreground transition-all duration-150 hover:bg-muted/60 hover:border-brand/40"
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24">
                   <path

@@ -8,7 +8,7 @@ import { ErrorBoundary } from "@/components/ui/error-boundary";
 import { useAuth } from "@/auth/hooks/useAuth";
 import { useFavoriteStore } from "@/public/store/favorite.store";
 import { useToggleFavorite } from "@/public/hooks/useUser";
-import { ShoppingAssistant } from "@/public/components/ai/ShoppingAssistant";
+// import { ShoppingAssistant } from "@/public/components/ai/ShoppingAssistant";
 
 import NProgress from "nprogress";
 import "nprogress/nprogress.css";
@@ -103,7 +103,7 @@ export default function Layout() {
         </ErrorBoundary>
       </main>
       <Footer />
-      <ShoppingAssistant />
+      {/* <ShoppingAssistant /> */}
     </div>
   );
 }

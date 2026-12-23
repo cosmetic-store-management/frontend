@@ -77,17 +77,17 @@ function StatCard({
         {isNeutral ? (
           <Minus className="w-3 h-3 text-muted-foreground" />
         ) : isPositive ? (
-          <TrendingUp className="w-3.5 h-3.5 text-emerald-500" />
+          <TrendingUp className="w-3.5 h-3.5 text-success" />
         ) : (
-          <TrendingDown className="w-3.5 h-3.5 text-red-500" />
+          <TrendingDown className="w-3.5 h-3.5 text-danger" />
         )}
         <span
           className={
             isNeutral
               ? "text-muted-foreground"
               : isPositive
-                ? "text-emerald-600"
-                : "text-red-500"
+                ? "text-success"
+                : "text-danger"
           }
         >
           {change}
@@ -101,10 +101,10 @@ function StatCard({
 
 function OrderBadge({ status }: { status: string }) {
   const map: Record<string, string> = {
-    Completed: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    Shipping: "bg-blue-50 text-blue-700 border-blue-200",
-    Pending: "bg-amber-50 text-amber-700 border-amber-200",
-    Cancelled: "bg-neutral-100 text-neutral-500 border-neutral-200",
+    Completed: "bg-success/10 text-success border-success/20",
+    Shipping: "bg-info/10 text-info border-info/20",
+    Pending: "bg-warning/10 text-warning border-warning/20",
+    Cancelled: "bg-muted text-muted-foreground border-border",
   };
   const labelMap: Record<string, string> = {
     Completed: "Completed",
@@ -423,9 +423,9 @@ export function DashboardPage() {
                       <span
                         className={`text-[10px] px-1.5 py-0.5 rounded-sm font-semibold shrink-0 ${
                           prod.stock === 0
-                            ? "bg-red-50 text-red-600"
+                            ? "bg-danger/10 text-danger"
                             : prod.stock < 10
-                              ? "bg-amber-50 text-amber-600"
+                              ? "bg-warning/10 text-warning"
                               : "bg-muted text-muted-foreground"
                         }`}
                       >
@@ -452,15 +452,15 @@ export function DashboardPage() {
 
           {/* Low Stock Alert */}
           {data.lowStockItems && data.lowStockItems.length > 0 && (
-            <div className="bg-red-50 border border-red-200 rounded-sm overflow-hidden">
-              <div className="flex items-center justify-between px-5 py-4 border-b border-red-100">
+            <div className="bg-danger/5 border border-danger/20 rounded-sm overflow-hidden">
+              <div className="flex items-center justify-between px-5 py-4 border-b border-danger/15">
                 <div className="flex items-center gap-2">
-                  <AlertTriangle className="w-4 h-4 text-red-500" />
-                  <h2 className="text-sm font-semibold text-red-700">
+                  <AlertTriangle className="w-4 h-4 text-danger" />
+                  <h2 className="text-sm font-semibold text-danger">
                     Low Stock Alert
                   </h2>
                 </div>
-                <span className="text-[10px] font-bold bg-red-500 text-white px-2 py-0.5 rounded-full">
+                <span className="text-[10px] font-bold bg-danger text-white px-2 py-0.5 rounded-full">
                   {data.lowStockItems.length}
                 </span>
               </div>
@@ -468,7 +468,7 @@ export function DashboardPage() {
                 {data.lowStockItems.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center justify-between bg-white rounded-lg border border-red-100 px-3 py-2"
+                    className="flex items-center justify-between bg-surface rounded-sm border border-danger/15 px-3 py-2"
                   >
                     <div className="min-w-0 flex-1 pr-3">
                       <p className="text-xs font-semibold text-foreground line-clamp-1">
@@ -479,7 +479,7 @@ export function DashboardPage() {
                       </p>
                     </div>
                     <div className="text-right shrink-0">
-                      <p className="text-xs font-bold text-red-600">
+                      <p className="text-xs font-bold text-danger">
                         Stock: {item.stock}
                       </p>
                       <p className="text-[10px] text-muted-foreground">

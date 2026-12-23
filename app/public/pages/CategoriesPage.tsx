@@ -35,7 +35,7 @@ function ChildTile({ cat }: { cat: any }) {
   return (
     <Link
       to={`/products?category=${cat.slug}`}
-      className="group flex items-center gap-3 border border-border/60 rounded-sm p-3 bg-white hover:border-brand hover:bg-brand/5 transition-all duration-200"
+      className="group flex items-center gap-3 border border-border/60 rounded-sm p-3 bg-surface hover:border-brand hover:bg-brand/5 transition-all duration-200"
     >
       <div className="flex-1 min-w-0">
         <p className="text-[13px] font-semibold text-ink group-hover:text-brand transition-colors truncate leading-tight">
@@ -205,7 +205,7 @@ export function CategoriesPage() {
                                     <Link
                                       key={sub.id || sub._id}
                                       to={`/products?category=${sub.slug}`}
-                                      className="inline-flex items-center gap-1 text-[12px] text-ink-muted hover:text-brand border border-border/60 hover:border-brand/50 px-2.5 py-1 rounded-sm transition-colors bg-white"
+                                      className="inline-flex items-center gap-1 text-[12px] text-ink-muted hover:text-brand border border-border/60 hover:border-brand/50 px-2.5 py-1 rounded-sm transition-colors bg-surface"
                                     >
                                       {sub.name}
                                       {(sub.productCount ?? 0) > 0 && (

@@ -23,6 +23,7 @@ import {
   Clock,
   Truck,
   RotateCcw,
+  X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth, useLogout } from "@/auth/hooks/useAuth";
@@ -139,7 +140,13 @@ function SectionLabel({ label }: { label: string }) {
 
 // ── Main Sidebar ──────────────────────────────────────────────────────────────
 
-export default function AdminSidebar() {
+export default function AdminSidebar({
+  mobileOpen = false,
+  onClose,
+}: {
+  mobileOpen?: boolean;
+  onClose?: () => void;
+} = {}) {
   const { pathname } = useLocation();
   const { user, logout } = useAuth();
   const logoutMutation = useLogout();
@@ -201,10 +208,10 @@ export default function AdminSidebar() {
     isSystemRoute,
   ]);
 
-  return (
-    <aside className="w-64 shrink-0 flex flex-col z-20 border-r border-border bg-card">
+  const sidebarContent = (
+    <aside className="w-64 shrink-0 flex flex-col h-full z-20 border-r border-border bg-card">
       {/* ── Logo ── */}
-      <div className="px-5 py-5 border-b border-border">
+      <div className="px-5 py-5 border-b border-border flex items-center justify-between">
         <div className="flex items-center gap-3">
           <img
             src="/logo.png"
@@ -223,6 +230,16 @@ export default function AdminSidebar() {
             </p>
           </div>
         </div>
+        {onClose && (
+          <button
+            type="button"
+            aria-label="Close navigation menu"
+            onClick={onClose}
+            className="lg:hidden p-1.5 rounded-sm text-ink-muted hover:text-ink hover:bg-surface-soft transition-colors"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        )}
       </div>
 
       {/* ── Navigation ── */}
@@ -458,5 +475,25 @@ export default function AdminSidebar() {
         </button>
       </div>
     </aside>
+  );
+
+  return (
+    <>
+      {/* Desktop Sidebar */}
+      <div className="hidden lg:flex h-full shrink-0">{sidebarContent}</div>
+
+      {/* Mobile Drawer Sidebar */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 flex lg:hidden">
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+            onClick={onClose}
+          />
+          <div className="relative z-10 h-full shadow-ui-soft">
+            {sidebarContent}
+          </div>
+        </div>
+      )}
+    </>
   );
 }

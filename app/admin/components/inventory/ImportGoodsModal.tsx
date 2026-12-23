@@ -329,7 +329,7 @@ export default function ImportGoodsModal({
 
           {/* Search Dropdown Results */}
           {searchResults.length > 0 && (
-            <div className="absolute z-50 w-full mt-1 max-h-60 overflow-y-auto bg-surface border border-border rounded-sm shadow-lg divide-y divide-border/60">
+            <div className="absolute z-50 w-full mt-1 max-h-60 overflow-y-auto bg-surface border border-border rounded-sm shadow-ui-card divide-y divide-border/60">
               {searchResults.map((product) => (
                 <button
                   key={product.id}
@@ -338,7 +338,7 @@ export default function ImportGoodsModal({
                   className="w-full text-left px-4 py-2.5 hover:bg-surface-soft/40 transition-colors flex items-center justify-between gap-3 text-sm"
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-8 h-8 rounded-sm border border-border bg-white flex items-center justify-center overflow-hidden shrink-0">
+                    <div className="w-8 h-8 rounded-sm border border-border bg-surface flex items-center justify-center overflow-hidden shrink-0">
                       <img
                         src={product.productImage || "https://placehold.co/80x80?text=SP"}
                         alt={product.name}
@@ -385,7 +385,7 @@ export default function ImportGoodsModal({
                   <TableRow key={item.variantId} className="hover:bg-surface-soft/20 transition-colors">
                     <TableCell className="py-2 px-3">
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <div className="w-8 h-8 rounded-sm border border-border bg-white flex items-center justify-center overflow-hidden shrink-0">
+                        <div className="w-8 h-8 rounded-sm border border-border bg-surface flex items-center justify-center overflow-hidden shrink-0">
                           <img
                             src={item.productImage || "https://placehold.co/80x80?text=SP"}
                             alt={item.name}

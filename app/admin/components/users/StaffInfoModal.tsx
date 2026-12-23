@@ -268,7 +268,7 @@ export function StaffInfoModal({
             </div>
 
             {/* Shift & Labor details */}
-            <div className="grid grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="space-y-1.5">
                 <Label htmlFor="iStatus" className="text-xs font-semibold text-ink">{"Status"}</Label>
                 <Controller
@@ -366,7 +366,7 @@ export function StaffInfoModal({
             {/* Salary Info Section */}
             <div className="space-y-3">
 
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="space-y-1.5">
                   <Label htmlFor="iBaseSalary" className="text-xs font-semibold text-ink">{"Base Salary"}</Label>
                   <Controller

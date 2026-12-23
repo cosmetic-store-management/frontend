@@ -99,7 +99,7 @@ export default function EditBatchModal({
       {product && (
         <div className="flex items-center justify-between gap-4 bg-surface-soft/50 border border-border rounded-sm p-3.5 mb-4 text-left">
           <div className="flex items-center gap-3.5 min-w-0">
-            <div className="w-12 h-12 shrink-0 rounded-sm border border-border bg-white flex items-center justify-center overflow-hidden">
+            <div className="w-12 h-12 shrink-0 rounded-sm border border-border bg-surface flex items-center justify-center overflow-hidden">
               <img
                 src={product.productImage || "https://placehold.co/80x80?text=SP"}
                 alt={product.name}

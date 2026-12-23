@@ -82,7 +82,7 @@ export default function ResetPasswordPage() {
               type="password"
               placeholder="New password"
               {...register("password")}
-              className={`w-full h-12 px-4 bg-white border ${
+              className={`w-full h-12 px-4 bg-surface border ${
                 errors.password
                   ? "border-danger focus:border-danger"
                   : "border-[#cccccc] focus:border-[#333333]"
@@ -100,7 +100,7 @@ export default function ResetPasswordPage() {
               type="password"
               placeholder="Confirm new password"
               {...register("confirmPassword")}
-              className={`w-full h-12 px-4 bg-white border ${
+              className={`w-full h-12 px-4 bg-surface border ${
                 errors.confirmPassword
                   ? "border-danger focus:border-danger"
                   : "border-[#cccccc] focus:border-[#333333]"

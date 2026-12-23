@@ -60,26 +60,29 @@ export function Sidebar({
         </div>
 
         {/* Navigation */}
-        <nav aria-label="Account Settings" className="flex flex-col py-4 flex-1 gap-2">
+        <nav
+          aria-label="Account Settings"
+          className="flex flex-row md:flex-col overflow-x-auto no-scrollbar py-2.5 px-2 md:px-0 md:py-4 flex-1 gap-1.5 md:gap-2"
+        >
           {NAV_ITEMS.map(({ key, label, icon: Icon }) => (
             <button
               key={key}
               onClick={() => onTabChange(key)}
-              className={`flex items-center gap-3 px-4 py-2.5 text-sm transition-colors ${
+              className={`flex items-center gap-2 md:gap-3 px-3 md:px-4 py-2 md:py-2.5 text-sm whitespace-nowrap rounded-sm md:rounded-none transition-colors shrink-0 ${
                 activeTab === key
-                  ? "text-brand font-bold"
+                  ? "text-brand font-bold bg-brand/5 md:bg-transparent"
                   : "text-ink hover:text-brand"
               }`}
             >
-              <Icon className="w-4 h-4" />
+              <Icon className="w-4 h-4 shrink-0" />
               {label}
             </button>
           ))}
           <button
             onClick={onLogout}
-            className="flex items-center gap-3 px-4 py-2.5 text-sm text-ink hover:text-brand transition-colors"
+            className="flex items-center gap-2 md:gap-3 px-3 md:px-4 py-2 md:py-2.5 text-sm text-ink hover:text-brand whitespace-nowrap transition-colors shrink-0"
           >
-            <LogOut className="w-4 h-4" /> Sign Out
+            <LogOut className="w-4 h-4 shrink-0" /> Sign Out
           </button>
         </nav>
       </div>

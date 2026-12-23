@@ -66,9 +66,9 @@ export function ProductVouchers() {
                 className="relative bg-[#f4f7ff] hover:bg-[#ebf0fc] transition-colors h-8 px-4 flex items-center shrink-0 cursor-pointer"
               >
                 {/* Left Cutout */}
-                <div className="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 bg-white rounded-full"></div>
+                <div className="absolute left-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 bg-surface rounded-full"></div>
                 {/* Right Cutout */}
-                <div className="absolute right-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 bg-white rounded-full"></div>
+                <div className="absolute right-[-4px] top-1/2 -translate-y-1/2 w-2 h-2 bg-surface rounded-full"></div>
 
                 <span className="text-[13px] font-bold text-[#1e40af]">
                   {v.title}

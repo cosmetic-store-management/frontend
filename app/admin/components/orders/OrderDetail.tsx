@@ -186,7 +186,7 @@ export default function OrderDetail({
                         className="flex flex-col gap-3 bg-surface-soft/50 border border-border rounded-sm px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
                       >
                         <div className="flex min-w-0 items-center gap-3">
-                          <div className="w-12 h-12 shrink-0 rounded-sm border border-border bg-white flex items-center justify-center overflow-hidden">
+                          <div className="w-12 h-12 shrink-0 rounded-sm border border-border bg-surface flex items-center justify-center overflow-hidden">
                             <img
                               src={item.imageUrl || "https://placehold.co/80x80?text=Product"}
                               alt={item.productName}
@@ -397,11 +397,11 @@ export default function OrderDetail({
                                 </div>
                               )
                             ) : isDone ? (
-                              <div className="w-5 h-5 rounded-full bg-white border border-brand/20 text-brand flex items-center justify-center">
+                              <div className="w-5 h-5 rounded-full bg-surface border border-brand/20 text-brand flex items-center justify-center">
                                 <Check className="w-3 h-3 stroke-[2.5]" />
                               </div>
                             ) : (
-                              <div className="w-5 h-5 rounded-full border border-border bg-white flex items-center justify-center">
+                              <div className="w-5 h-5 rounded-full border border-border bg-surface flex items-center justify-center">
                                 <div className="w-1.5 h-1.5 rounded-full bg-border" />
                               </div>
                             )}
@@ -578,7 +578,7 @@ export default function OrderDetail({
                       />
 
                       {/* Product Thumbnail */}
-                      <div className="w-10 h-10 shrink-0 rounded-sm border border-border bg-white flex items-center justify-center overflow-hidden">
+                      <div className="w-10 h-10 shrink-0 rounded-sm border border-border bg-surface flex items-center justify-center overflow-hidden">
                         <img
                           src={item.imageUrl || "https://placehold.co/80x80?text=Product"}
                           alt={item.productName}
@@ -704,7 +704,7 @@ export default function OrderDetail({
       {/* POS Return Confirmation Dialog */}
       <Dialog open={isConfirmingPOSReturn} onOpenChange={setIsConfirmingPOSReturn}>
         <DialogContent
-          className="sm:max-w-[400px] w-[95vw] flex flex-col p-0 gap-0 overflow-hidden bg-surface shadow-2xl border-surface-muted border-t sm:rounded-sm"
+          className="sm:max-w-[400px] w-[95vw] flex flex-col p-0 gap-0 overflow-hidden bg-surface shadow-ui-soft border-border border-t sm:rounded-sm"
         >
           <div className="flex-1 overflow-y-auto p-6 custom-scrollbar max-h-[calc(90vh-160px)]">
             <div className="flex items-start gap-4">

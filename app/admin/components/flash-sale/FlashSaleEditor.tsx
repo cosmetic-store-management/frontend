@@ -428,7 +428,7 @@ export function FlashSaleEditor({
                                 type="button"
                                 variant="ghost"
                                 size="icon"
-                                className="text-red-500 hover:bg-red-50 hover:text-red-600"
+                                className="text-danger hover:bg-danger/10 hover:text-danger"
                                 onClick={() => remove(index)}
                               >
                                 <Trash2 className="w-4 h-4" />

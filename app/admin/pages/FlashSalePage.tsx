@@ -65,9 +65,9 @@ const getStatusLabel = (fs: FlashSale) => {
   const start = new Date(fs.startTime).getTime();
   const end = new Date(fs.endTime).getTime();
   if (now < start)
-    return { label: "Upcoming", color: "bg-blue-100 text-blue-700" };
-  if (now > end) return { label: "Ended", color: "bg-red-100 text-red-700" };
-  return { label: "Ongoing", color: "bg-green-100 text-green-700" };
+    return { label: "Upcoming", color: "bg-info/10 text-info" };
+  if (now > end) return { label: "Ended", color: "bg-danger/10 text-danger" };
+  return { label: "Ongoing", color: "bg-success/10 text-success" };
 };
 
 export function FlashSalePage() {

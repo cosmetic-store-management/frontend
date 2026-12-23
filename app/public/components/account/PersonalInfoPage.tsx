@@ -561,7 +561,7 @@ export function PersonalInfoPage() {
                     onChange={(e) => handleOtpChange(e, i)}
                     onKeyDown={(e) => handleOtpKeyDown(e, i)}
                     onFocus={(e) => e.target.select()}
-                    className="w-11 h-12 bg-surface-soft border border-border text-center text-xl font-bold focus:border-brand focus:ring-1 focus:ring-brand focus:outline-none rounded-md transition-all shadow-sm"
+                    className="w-11 h-12 bg-surface-soft border border-border text-center text-xl font-bold focus:border-brand focus:ring-1 focus:ring-brand focus:outline-none rounded-sm transition-all shadow-sm"
                   />
                 ))}
               </div>
@@ -596,7 +596,7 @@ export function PersonalInfoPage() {
                     setOtpArray(Array(6).fill(""));
                     setOtpTimer(0);
                   }}
-                  className="btn-hover bg-surface-soft text-ink text-sm font-medium py-2 px-5 rounded-md hover:bg-border/50 transition-colors"
+                  className="btn-hover bg-surface-soft text-ink text-sm font-medium py-2 px-5 rounded-sm hover:bg-border/50 transition-colors"
                 >
                   Cancel
                 </button>
@@ -608,7 +608,7 @@ export function PersonalInfoPage() {
                     verifyOtpMutation.isPending ||
                     otpTimer === 0
                   }
-                  className="btn-hover bg-brand text-white text-sm font-medium py-2 px-5 rounded-md hover:bg-brand-dark disabled:opacity-50 transition-colors"
+                  className="btn-hover bg-brand text-white text-sm font-medium py-2 px-5 rounded-sm hover:bg-brand-dark disabled:opacity-50 transition-colors"
                 >
                   {verifyOtpMutation.isPending ? "Processing..." : "Confirm"}
                 </button>

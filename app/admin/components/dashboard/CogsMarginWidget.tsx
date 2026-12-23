@@ -28,7 +28,7 @@ export function CogsMarginWidget({ startDate, endDate }: CogsMarginWidgetProps) 
     <div className="bg-surface border border-border rounded-sm p-5 space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <TrendingUp className="w-5 h-5 text-emerald-600" />
+          <TrendingUp className="w-5 h-5 text-success" />
           <h3 className="text-base font-semibold text-ink">
             Giá vốn (COGS) & Biên lợi nhuận gộp theo lô
           </h3>
@@ -42,11 +42,11 @@ export function CogsMarginWidget({ startDate, endDate }: CogsMarginWidgetProps) 
           </span>
           <span className="text-ink-muted">
             Lãi gộp:{" "}
-            <strong className="text-emerald-600">
+            <strong className="text-success">
               {data.summary.grossProfit.toLocaleString("vi-VN")}₫
             </strong>
           </span>
-          <span className="px-2 py-0.5 rounded-sm bg-emerald-100 text-emerald-700 font-semibold">
+          <span className="px-2 py-0.5 rounded-sm bg-success/10 text-success font-semibold">
             Margin: {data.summary.grossMarginPercent}%
           </span>
         </div>
@@ -83,7 +83,7 @@ export function CogsMarginWidget({ startDate, endDate }: CogsMarginWidgetProps) 
                   <td className="py-2 pr-3 text-right text-ink-muted">
                     {p.cogs.toLocaleString("vi-VN")}₫
                   </td>
-                  <td className="py-2 pr-3 text-right font-medium text-emerald-600">
+                  <td className="py-2 pr-3 text-right font-medium text-success">
                     {p.grossProfit.toLocaleString("vi-VN")}₫
                   </td>
                   <td className="py-2 text-right font-semibold">

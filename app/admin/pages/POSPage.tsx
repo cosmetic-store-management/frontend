@@ -337,15 +337,15 @@ export function POSPage() {
           </p>
         </div>
         {activeShift ? (
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <Input className="h-9 w-36" type="number" min="0" placeholder="Actual cash" value={closingCash} onChange={(e) => setClosingCash(e.target.value)} />
             <Button disabled={!closingCash || closeShiftMutation.isPending} onClick={() => closeShiftMutation.mutate({ id: activeShift.id, actualCash: Number(closingCash) }, { onSuccess: (result) => setClosedShift(result.shift) })} variant="outline" className="h-9">Close shift</Button>
           </div>
         ) : (
-          <div className="flex items-center gap-2">
-            <Input className="h-9 w-40" value={shiftCode} onChange={(e) => setShiftCode(e.target.value)} placeholder="Shift code" />
-            <Input className="h-9 w-36" type="number" min="0" placeholder="Opening cash" value={openingCash} onChange={(e) => setOpeningCash(e.target.value)} />
-            <Button disabled={!openingCash || openShiftMutation.isPending} onClick={() => openShiftMutation.mutate({ code: shiftCode, openingCash: Number(openingCash) })} className="h-9">Open shift</Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Input className="h-9 w-full sm:w-40" value={shiftCode} onChange={(e) => setShiftCode(e.target.value)} placeholder="Shift code" />
+            <Input className="h-9 w-full sm:w-36" type="number" min="0" placeholder="Opening cash" value={openingCash} onChange={(e) => setOpeningCash(e.target.value)} />
+            <Button disabled={!openingCash || openShiftMutation.isPending} onClick={() => openShiftMutation.mutate({ code: shiftCode, openingCash: Number(openingCash) })} className="h-9 w-full sm:w-auto">Open shift</Button>
           </div>
         )}
         {closedShift && !activeShift && (
@@ -403,7 +403,7 @@ export function POSPage() {
                     {p.name || "Unnamed product"}
                   </h4>
                   <div className="mt-auto w-full pt-2 flex justify-between items-end">
-                    <span className="text-[#C81D25] font-bold">
+                    <span className="text-brand font-bold">
                       {p.price ? p.price.toLocaleString("vi-VN") : 0}₫
                     </span>
                     <span className="text-[11px] text-ink-muted bg-surface-soft px-1.5 py-0.5 rounded-sm border border-border">
@@ -560,7 +560,7 @@ export function POSPage() {
                     value={usedPoints || ""}
                     onChange={handlePointsChange}
                     placeholder="0"
-                    className="flex-1 bg-white border border-brand/30 rounded py-1 px-2 text-xs focus:ring-1 focus:ring-brand focus:outline-none"
+                    className="flex-1 bg-surface border border-brand/30 rounded-sm py-1 px-2 text-xs focus:ring-1 focus:ring-brand focus:outline-none"
                   />
                   <button
                     type="button"
@@ -644,8 +644,8 @@ export function POSPage() {
               <div className="flex justify-between text-xs font-semibold">
                 {Number(receivedCash) >= total ? (
                   <>
-                    <span className="text-emerald-600">Change</span>
-                    <span className="text-emerald-600 font-bold">{changeDue.toLocaleString("vi-VN")}₫</span>
+                    <span className="text-success">Change</span>
+                    <span className="text-success font-bold">{changeDue.toLocaleString("vi-VN")}₫</span>
                   </>
                 ) : (
                   <>

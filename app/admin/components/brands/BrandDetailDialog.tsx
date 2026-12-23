@@ -27,7 +27,7 @@ export function BrandDetailDialog({ brand, onClose }: BrandDetailDialogProps) {
           <>
             <div className="flex flex-col md:flex-row flex-1 overflow-hidden">
               <div className="md:w-[35%] border-r border-border bg-surface-soft/20 p-6 shrink-0 flex flex-col items-center justify-center text-center gap-4">
-                <div className="w-28 h-28 rounded-md border border-border overflow-hidden bg-white flex items-center justify-center shadow-sm">
+                <div className="w-28 h-28 rounded-sm border border-border overflow-hidden bg-surface flex items-center justify-center shadow-sm">
                   <img
                     src={brand.imageUrl || "https://placehold.co/80x80?text=Logo"}
                     alt={brand.name}

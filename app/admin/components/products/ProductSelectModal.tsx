@@ -276,7 +276,7 @@ export function ProductSelectModal({
                                     "/placeholder.jpg"
                                   }
                                   alt={pinnedVariant.productName}
-                                  className="w-10 h-10 rounded-sm object-cover border shrink-0 bg-white"
+                                  className="w-10 h-10 rounded-sm object-cover border shrink-0 bg-surface"
                                 />
                                 <div className="min-w-0 flex-1 text-center">
                                   <div
@@ -354,7 +354,7 @@ export function ProductSelectModal({
                                     "/placeholder.jpg"
                                   }
                                   alt={product.name}
-                                  className="w-10 h-10 rounded-sm object-cover border shrink-0 bg-white"
+                                  className="w-10 h-10 rounded-sm object-cover border shrink-0 bg-surface"
                                 />
                                 <div className="min-w-0 flex-1 text-center">
                                   <div

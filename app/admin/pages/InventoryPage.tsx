@@ -292,7 +292,7 @@ export function InventoryPage() {
                           </TableCell>
                           <TableCell className="py-3.5 px-4 text-center">
                             <div className="flex items-center justify-center gap-3 text-center mx-auto">
-                              <div className="w-10 h-10 shrink-0 rounded-sm border border-border bg-white flex items-center justify-center overflow-hidden">
+                              <div className="w-10 h-10 shrink-0 rounded-sm border border-border bg-surface flex items-center justify-center overflow-hidden">
                                 <img
                                   src={item.productImage || "https://placehold.co/80x80?text=SP"}
                                   alt={item.name}
@@ -348,7 +348,7 @@ export function InventoryPage() {
                                 <img
                                   src={item.brandImage}
                                   alt={item.brandName}
-                                  className="h-6 w-6 rounded-sm object-contain border border-border shrink-0 bg-white p-0.5"
+                                  className="h-6 w-6 rounded-sm object-contain border border-border shrink-0 bg-surface p-0.5"
                                 />
                               ) : null}
                               <span className="block truncate text-sm font-medium text-ink">
@@ -622,7 +622,7 @@ export function InventoryPage() {
         open={!!selectedReceipt}
         onOpenChange={(o) => !o && setSelectedReceipt(null)}
       >
-        <DialogContent className="max-w-[1360px] animate-scale-in text-left flex flex-col max-h-[85vh] overflow-hidden">
+        <DialogContent className="w-[95vw] max-w-[1360px] animate-scale-in text-left flex flex-col max-h-[85vh] overflow-hidden">
           <DialogHeader className="shrink-0 border-b border-border pb-3">
             <DialogTitle className="text-base font-bold text-ink">
               Goods Detail
@@ -677,7 +677,7 @@ export function InventoryPage() {
                           </TableCell>
                           <TableCell className="py-2.5 px-3 max-w-[450px] text-left">
                             <div className="flex items-center gap-2.5 w-full min-w-0">
-                              <div className="w-8 h-8 rounded-sm border border-border bg-white flex items-center justify-center overflow-hidden shrink-0">
+                              <div className="w-8 h-8 rounded-sm border border-border bg-surface flex items-center justify-center overflow-hidden shrink-0">
                                 <img
                                   src={item.productImage || "https://placehold.co/80x80?text=SP"}
                                   alt={item.productName}
@@ -863,7 +863,7 @@ export function InventoryPage() {
           <div className="space-y-4 text-left">
             <div className="flex items-center justify-between gap-4 bg-surface-soft/50 border border-border rounded-sm p-3.5 mb-4 text-left">
               <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-12 h-12 shrink-0 rounded-sm border border-border bg-white flex items-center justify-center overflow-hidden">
+                <div className="w-12 h-12 shrink-0 rounded-sm border border-border bg-surface flex items-center justify-center overflow-hidden">
                   <img
                     src={adjustingItem.productImage || "https://placehold.co/80x80?text=SP"}
                     alt={adjustingItem.name}
@@ -940,7 +940,7 @@ export function InventoryPage() {
           <div className="space-y-4 text-left">
             <div className="flex items-center justify-between gap-4 bg-surface-soft/50 border border-border rounded-sm p-3.5 mb-4 text-left">
               <div className="flex items-center gap-3.5 min-w-0">
-                <div className="w-12 h-12 shrink-0 rounded-sm border border-border bg-white flex items-center justify-center overflow-hidden">
+                <div className="w-12 h-12 shrink-0 rounded-sm border border-border bg-surface flex items-center justify-center overflow-hidden">
                   <img
                     src={editingMinStockItem.productImage || "https://placehold.co/80x80?text=SP"}
                     alt={editingMinStockItem.name}

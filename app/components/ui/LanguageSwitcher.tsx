@@ -42,17 +42,17 @@ export default function LanguageSwitcher() {
           <span className="hidden sm:inline-block uppercase">{language}</span>
         </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-32 bg-white rounded-sm border-border">
+      <DropdownMenuContent align="end" className="w-32 bg-surface rounded-sm border-border">
         <DropdownMenuItem 
           onClick={() => changeLanguage('en')}
-          className={`cursor-pointer rounded-sm flex items-center gap-2 ${language === 'en' ? 'bg-muted/50 font-semibold text-brand' : ''}`}
+          className={`cursor-pointer rounded-sm flex items-center gap-2 ${language === 'en' ? 'bg-surface-soft font-semibold text-brand' : ''}`}
         >
           <img src="https://flagcdn.com/w20/us.png" srcSet="https://flagcdn.com/w40/us.png 2x" width="20" alt="English" />
           English
         </DropdownMenuItem>
         <DropdownMenuItem 
           onClick={() => changeLanguage('vi')}
-          className={`cursor-pointer rounded-sm flex items-center gap-2 ${language === 'vi' ? 'bg-muted/50 font-semibold text-brand' : ''}`}
+          className={`cursor-pointer rounded-sm flex items-center gap-2 ${language === 'vi' ? 'bg-surface-soft font-semibold text-brand' : ''}`}
         >
           <img src="https://flagcdn.com/w20/vn.png" srcSet="https://flagcdn.com/w40/vn.png 2x" width="20" alt="Vietnamese" />
           Vietnamese

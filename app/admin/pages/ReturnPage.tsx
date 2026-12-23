@@ -3,6 +3,13 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Check, PackageCheck, RefreshCw, RotateCcw, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { PageHeader } from "@/admin/components/common/PageHeader";
 import {
   approveReturn,
@@ -16,11 +23,11 @@ import {
 import { toast } from "@/lib/toast";
 
 const STATUS_BADGE: Record<ReturnStatus, { label: string; className: string }> = {
-  pending: { label: "Chờ duyệt", className: "bg-amber-100 text-amber-700" },
-  approved: { label: "Đã duyệt", className: "bg-blue-100 text-blue-700" },
+  pending: { label: "Chờ duyệt", className: "bg-warning/10 text-warning" },
+  approved: { label: "Đã duyệt", className: "bg-info/10 text-info" },
   received: { label: "Đã nhận hàng", className: "bg-indigo-100 text-indigo-700" },
-  refunded: { label: "Đã hoàn tiền", className: "bg-emerald-100 text-emerald-700" },
-  rejected: { label: "Từ chối", className: "bg-red-100 text-red-700" },
+  refunded: { label: "Đã hoàn tiền", className: "bg-success/10 text-success" },
+  rejected: { label: "Từ chối", className: "bg-danger/10 text-danger" },
 };
 
 export function ReturnPage() {
@@ -106,21 +113,25 @@ export function ReturnPage() {
           }}
           className="max-w-xs"
         />
-        <select
-          value={statusFilter}
-          onChange={(e) => {
-            setStatusFilter(e.target.value);
+        <Select
+          value={statusFilter || "all"}
+          onValueChange={(val) => {
+            setStatusFilter(val === "all" ? "" : val);
             setPage(1);
           }}
-          className="h-10 rounded-sm border border-border bg-surface px-3 text-sm text-ink"
         >
-          <option value="">Tất cả trạng thái</option>
-          <option value="pending">Chờ duyệt</option>
-          <option value="approved">Đã duyệt</option>
-          <option value="received">Đã nhận hàng</option>
-          <option value="refunded">Đã hoàn tiền</option>
-          <option value="rejected">Từ chối</option>
-        </select>
+          <SelectTrigger className="w-[180px] bg-surface">
+            <SelectValue placeholder="Tất cả trạng thái" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">Tất cả trạng thái</SelectItem>
+            <SelectItem value="pending">Chờ duyệt</SelectItem>
+            <SelectItem value="approved">Đã duyệt</SelectItem>
+            <SelectItem value="received">Đã nhận hàng</SelectItem>
+            <SelectItem value="refunded">Đã hoàn tiền</SelectItem>
+            <SelectItem value="rejected">Từ chối</SelectItem>
+          </SelectContent>
+        </Select>
       </div>
 
       <div className="bg-surface border border-border rounded-sm overflow-x-auto">

@@ -101,8 +101,8 @@ export default function Header() {
           scrollDirection === "down" ? "-translate-y-full" : "translate-y-0"
         } ${
           isScrolled
-            ? "bg-white/95 backdrop-blur-md shadow-sm border-b border-border/50"
-            : "bg-white border-b border-border"
+            ? "bg-surface/95 backdrop-blur-md shadow-sm border-b border-border/50"
+            : "bg-surface border-b border-border"
         }`}
       >
         <div className="max-w-300 w-full mx-auto px-4 py-2.5 flex items-center gap-4">
@@ -208,7 +208,7 @@ export default function Header() {
 
               {/* Mega Menu Dropdown */}
               <div
-                className={`absolute top-full left-0 w-250 min-h-100 flex bg-white transition-all duration-300 ease-out z-50 border border-border/60 shadow-xl rounded-sm overflow-hidden origin-top mt-1 ${
+                className={`absolute top-full left-0 w-[min(1000px,calc(100vw-2rem))] min-h-100 flex bg-surface transition-all duration-300 ease-out z-50 border border-border/60 shadow-ui-soft rounded-sm overflow-hidden origin-top mt-1 ${
                   isMegaMenuOpen
                     ? "opacity-100 visible translate-y-0"
                     : "opacity-0 invisible -translate-y-2"
@@ -300,9 +300,9 @@ export default function Header() {
                                                   setIsMegaMenuOpen(false)
                                                 }
                                                 to={`/products?category=${sub.slug}`}
-                                                className="text-[13px] font-normal text-slate-700 hover:text-primary transition-colors flex items-start gap-1.5 capitalize"
+                                                className="text-[13px] font-normal text-ink hover:text-primary transition-colors flex items-start gap-1.5 capitalize"
                                               >
-                                                <span className="text-slate-300 font-bold leading-tight">
+                                                <span className="text-ink-muted/50 font-bold leading-tight">
                                                   -
                                                 </span>
                                                 <span className="leading-tight">
@@ -377,7 +377,7 @@ export default function Header() {
 
                   {/* Subcategory Dropdown - Horizontal Layout */}
                   {cat.children && cat.children.length > 0 && (
-                    <div className="absolute top-full -left-4 w-[600px] bg-white opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 p-6 border border-border/60 shadow-xl rounded-sm mt-1 cursor-default">
+                    <div className="absolute top-full -left-4 w-[min(600px,calc(100vw-2rem))] bg-surface opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 p-6 border border-border/60 shadow-ui-soft rounded-sm mt-1 cursor-default">
                       <div className="columns-2 lg:columns-3 gap-x-8">
                         {cat.children.map((child: any) => (
                           <div
@@ -398,7 +398,7 @@ export default function Header() {
                                   <li key={sub.id || sub._id}>
                                     <Link
                                       to={`/products?category=${sub.slug}`}
-                                      className="text-[13.5px] font-medium text-slate-600 hover:text-brand transition-colors block"
+                                      className="text-[13.5px] font-medium text-ink-muted hover:text-brand transition-colors block"
                                     >
                                       {sub.name}
                                     </Link>
@@ -434,7 +434,7 @@ export default function Header() {
                 </Link>
 
                 {/* Brand Dropdown */}
-                <div className="absolute top-full -left-5 w-[600px] bg-white opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 p-6 border border-border/60 shadow-xl rounded-sm mt-1 cursor-default">
+                <div className="absolute top-full -left-5 w-[min(600px,calc(100vw-2rem))] bg-surface opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50 p-6 border border-border/60 shadow-ui-soft rounded-sm mt-1 cursor-default">
                   <p className="text-[12px] font-bold uppercase tracking-wider text-ink-muted mb-4">
                     Featured Brands
                   </p>
@@ -479,7 +479,7 @@ export default function Header() {
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="relative w-[85%] max-w-sm bg-white h-full shadow-2xl flex flex-col animate-slide-in-right">
+          <div className="relative w-[85%] max-w-sm bg-surface h-full shadow-ui-soft flex flex-col animate-slide-in-right">
             <div className="p-4 bg-surface-soft flex justify-between items-center border-b border-border">
               <div className="flex items-center gap-3">
                 {isAuthenticated ? (

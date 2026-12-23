@@ -16,7 +16,7 @@ import { Loader2, TrendingUp } from "lucide-react";
 function CustomTooltip({ active, payload, label }: any) {
   if (!active || !payload || !payload.length) return null;
   return (
-    <div className="bg-card border border-border rounded-sm px-4 py-3 shadow-xl text-xs">
+    <div className="bg-card border border-border rounded-sm px-4 py-3 shadow-ui-soft text-xs">
       <p className="font-semibold text-foreground mb-2">{label}</p>
       {payload.map((entry: any) => (
         <div key={entry.name} className="flex items-center gap-2 mb-1">

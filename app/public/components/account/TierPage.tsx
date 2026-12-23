@@ -66,7 +66,7 @@ export function TierPage() {
           </div>
 
           {/* ── Stats nhanh ── */}
-          <div className="grid grid-cols-3 gap-3 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-6">
             <div className="bg-surface-soft border border-border rounded-sm p-4 text-center">
               <TrendingUp className="w-5 h-5 text-brand mx-auto mb-1" />
               <p className="text-xs text-ink-muted mb-0.5">Spent</p>

@@ -390,7 +390,7 @@ export function BrandPage() {
                   {/* Logo + Name + Slug + Website */}
                   <TableCell className="py-3.5 px-5 text-center">
                     <div className="flex items-center justify-center gap-3 mx-auto max-w-max">
-                      <div className="w-10 h-10 shrink-0 rounded-sm border border-border bg-white flex items-center justify-center overflow-hidden">
+                      <div className="w-10 h-10 shrink-0 rounded-sm border border-border bg-surface flex items-center justify-center overflow-hidden">
                         <img
                           src={
                             brand.imageUrl ||

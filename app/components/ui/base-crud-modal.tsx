@@ -81,12 +81,12 @@ export function BaseCrudModal({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className={cn(
-          "flex flex-col p-0 gap-0 overflow-hidden bg-white shadow-2xl border-surface-muted border-t sm:rounded-sm",
+          "flex flex-col p-0 gap-0 overflow-hidden bg-surface shadow-ui-soft border-border border-t sm:rounded-sm",
           sizeClasses[size],
         )}
       >
         {!hideHeader && (
-          <DialogHeader className="px-6 py-4 border-b border-surface-muted bg-white">
+          <DialogHeader className="px-6 py-4 border-b border-border bg-surface">
             <DialogTitle className="text-lg font-semibold tracking-tight text-ink">
               {title}
             </DialogTitle>
@@ -105,13 +105,13 @@ export function BaseCrudModal({
 
         {/* Sticky Footer */}
         {!hideFooter && (
-          <DialogFooter className="px-6 py-4 border-t border-surface-muted bg-white sm:justify-end gap-3 flex-row items-center">
+          <DialogFooter className="px-6 py-4 border-t border-border bg-surface sm:justify-end gap-3 flex-row items-center">
             <Button
               type="button"
               variant="outline"
               onClick={handleSecondary}
               disabled={isLoading}
-              className="flex-1 sm:flex-none border-surface-muted hover:bg-surface-muted transition-colors rounded-sm font-medium px-5"
+              className="flex-1 sm:flex-none rounded-sm font-medium px-5"
             >
               {secondaryActionText}
             </Button>
@@ -120,11 +120,7 @@ export function BaseCrudModal({
               variant={isDanger ? "destructive" : "default"}
               onClick={onPrimaryAction}
               disabled={isLoading || isDisabled}
-              className={cn(
-                "flex-1 sm:flex-none rounded-sm font-medium px-6 shadow-sm transition-all",
-                !isDanger &&
-                  "bg-brand hover:bg-brand-dark text-white",
-              )}
+              className="flex-1 sm:flex-none rounded-sm font-medium px-6 shadow-sm"
             >
               {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               {primaryActionText}

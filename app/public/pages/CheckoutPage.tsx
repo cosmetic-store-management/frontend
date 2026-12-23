@@ -266,7 +266,7 @@ export function CheckoutPage() {
     <div className={pageContainerClassName}>
       {/* Full-screen Loading Overlay to prevent any interaction during submission */}
       {createOrderMutation.isPending && (
-        <div className="fixed inset-0 z-50 bg-white/60 backdrop-blur-[2px] flex flex-col items-center justify-center">
+        <div className="fixed inset-0 z-50 bg-surface/60 backdrop-blur-[2px] flex flex-col items-center justify-center">
           <Loader2 className="w-12 h-12 animate-spin text-brand mb-4 drop-shadow-sm" />
           <p className="text-base font-bold text-ink drop-shadow-sm">
             Processing your order...
@@ -418,7 +418,7 @@ export function CheckoutPage() {
             </div>
 
             {/* ── Card 2: Phương thức thanh toán ─────────────── */}
-            <div className="bg-white rounded-sm border border-border overflow-hidden">
+            <div className="bg-surface rounded-sm border border-border overflow-hidden">
               <div className="p-5">
                 <div className="flex items-center gap-2 mb-5">
                   <span className="text-brand">
@@ -488,7 +488,7 @@ export function CheckoutPage() {
           {/* ══════════════════════════════════════════════════
               RIGHT: Order summary — sticky
           ══════════════════════════════════════════════════ */}
-          <div className="bg-white rounded-sm border border-border overflow-hidden sticky top-24">
+          <div className="bg-surface rounded-sm border border-border overflow-hidden sticky top-24">
             {/* Header */}
             <div className="px-5 py-4 border-b border-border flex items-center justify-between">
               <h2 className="text-sm font-bold text-ink uppercase tracking-wider">

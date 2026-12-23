@@ -240,7 +240,7 @@ export default function OrderHistoryDialog({
               return (
                 <div key={event.id} className="relative flex gap-4 z-10 text-left items-start">
                   {/* Circle Node */}
-                  <div className={`relative flex h-7 w-7 items-center justify-center shrink-0 rounded-full border bg-white ${iconColor}`}>
+                  <div className={`relative flex h-7 w-7 items-center justify-center shrink-0 rounded-full border bg-surface ${iconColor}`}>
                     <Icon className="w-3.5 h-3.5 stroke-[2.5]" />
                   </div>
 

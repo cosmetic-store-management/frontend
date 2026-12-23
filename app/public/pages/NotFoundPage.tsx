@@ -59,7 +59,7 @@ export default function NotFoundPage() {
             <Link
               key={to}
               to={to}
-              className="flex items-center justify-center gap-2 px-4 py-3 rounded-sm border border-border bg-white hover:bg-brand hover:text-white hover:border-brand transition-all duration-200 text-sm font-medium text-ink "
+              className="flex items-center justify-center gap-2 px-4 py-3 rounded-sm border border-border bg-surface hover:bg-brand hover:text-white hover:border-brand transition-all duration-200 text-sm font-medium text-ink "
             >
               {icon}
               {label}
@@ -71,7 +71,7 @@ export default function NotFoundPage() {
         <div className="flex items-center justify-center gap-4 flex-wrap">
           <button
             onClick={() => navigate(-1)}
-            className="btn-hover flex items-center gap-2 px-6 py-3 rounded-sm border border-border bg-white text-sm font-medium text-ink hover:bg-surface-muted transition-colors"
+            className="btn-hover flex items-center gap-2 px-6 py-3 rounded-sm border border-border bg-surface text-sm font-medium text-ink hover:bg-surface-muted transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
             Go back
