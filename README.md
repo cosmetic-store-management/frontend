@@ -56,7 +56,7 @@ frontend/
 ## 4. Quick Start
 
 ```bash
-npm install --legacy-peer-deps
+npm ci
 cp .env.example .env
 npm run dev
 ```
@@ -81,7 +81,7 @@ npm run build             # Production build
 
 ## 5. Deployment
 
-- **Vercel:** Auto-deploys on push to `main` (Install Command: `npm install --legacy-peer-deps`).
+- **Vercel:** Auto-deploys on push to `main`.
 - **Docker:**
 
 ```bash
