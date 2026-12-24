@@ -1,53 +1,40 @@
 # GlowUp Cosmetics — Frontend
 
-Omnichannel web client for **GlowUp Cosmetics**, unifying customer storefront, account management, in-store POS checkout, and back-office administration in a single React Router v7 application.
+Web client for **GlowUp Cosmetics** (Storefront and Admin).
 
-- **Live Demo:** https://glowup.chqv.tech
-- **Backend Repository:** https://github.com/cosmetic-store-management/backend
-
----
-
-## 1. Product Snapshot
-
-> _Recommended visuals: Storefront · POS Checkout · Admin Dashboard (`public/images/`)._
+**Live:** https://glowup.chqv.tech
 
 ---
 
-## 2. Key Engineering Decisions
+## Scope
 
-### Unified Omnichannel App vs. Separate Frontends
-- **Problem:** Maintaining separate repositories for Storefront, POS, and Admin duplicates API clients, auth flows, pricing/cart types, and UI primitives.
-- **Approach:** Organize domain modules under `app/public/`, `app/admin/`, and `app/auth/` sharing `app/components/` and `app/lib/`, with route-level code splitting via React Router v7.
-- **Trade-off:** Slightly larger repo scope, mitigated by strict dependency boundaries enforced with `dependency-cruiser`.
+### Storefront
+- **Catalog:** Product listing, categories, brands, and product details.
+- **Promotions:** Flash sales and voucher wallet.
+- **Checkout:** Cart, checkout, payment, and order confirmation.
+- **Customer Account:** Profile, addresses, orders, and favorites.
 
-### Server State vs. Client State Separation
-- **Problem:** Mixing remote API cache with local UI state leads to stale inventory/order views and brittle manual cache invalidation.
-- **Approach:** Use **TanStack Query** exclusively for server state (catalog, orders, reports) with targeted query invalidation, and **Zustand** strictly for ephemeral client state (cart, favorites, auth session).
-- **Trade-off:** Requires discipline on query key design, but eliminates redundant state syncing.
-
-### Build-Time Type Safety & Quality Guardrails
-- **Problem:** Untyped route params, dead code, and accidental cross-module imports silently accumulate as features grow.
-- **Approach:** Combine `react-router typegen`, Zod form validation (`react-hook-form`), `oxlint`, `knip`, and `dependency-cruiser` under `config/` and `npm run verify:ci`.
-- **Trade-off:** Stricter local/CI checks in exchange for predictable refactors.
+### Admin
+- **Inventory and Catalog:** Products, categories, brands, suppliers, and batch inventory.
+- **Sales:** Online orders, returns, and in-store POS.
+- **Promotions:** Flash sales, vouchers, and reviews.
+- **Operations:** Customers, staff, audit logs, reports, and store settings.
 
 ---
 
-## 3. Tech Stack & Module Boundaries
+## Architecture
 
-- **Core:** React 19 · React Router v7 · Vite 7 · TypeScript
-- **UI & State:** Tailwind CSS v4 · Radix UI (shadcn/ui) · TanStack Query · Zustand · Zod
-
-```text
-app/public/      -> Storefront & customer checkout
-app/admin/       -> Catalog, inventory, orders, POS & reports
-app/auth/        -> Login, registration & role guards
-app/components/  -> Shared UI primitives
-config/          -> Oxlint, dependency-cruiser, jscpd, knip, Playwright
+```mermaid
+flowchart LR
+  C["Client"] --> NG["Nginx"]
+  NG --> API["Backend"]
+  API --> PG["PostgreSQL"]
+  API --> RD["Redis"]
 ```
 
 ---
 
-## 4. Run & Verify
+## Local Setup
 
 ```bash
 npm ci
@@ -55,15 +42,34 @@ cp .env.example .env
 npm run dev
 ```
 
-| Variable | Description |
+| Variable | Purpose |
 | :--- | :--- |
-| `VITE_API_URL` | Backend API base URL (build-time, e.g. `https://glowup-api.chqv.tech/api`) |
-| `VITE_DEV_API_TARGET` | Local Vite proxy target for `/api` (default `http://localhost:3001`) |
+| `VITE_API_URL` | Backend API URL injected at build time |
+| `VITE_DEV_API_TARGET` | Dev proxy target for `/api` (default `http://localhost:3001`) |
+
+---
+
+## Verification
 
 ```bash
-npm run verify:quick   # Oxlint + route typegen + TypeScript check
-npm run test:unit      # Vitest unit tests
-npm run build          # Production build
+npm run typecheck         # Route typegen and TypeScript check
+npm run verify:quick      # Oxlint and typecheck
+npm run test:unit         # Unit tests (Vitest)
+npm run verify:ci         # Oxlint, dependency-cruiser, jscpd, typecheck, build
 ```
 
-- **Deployment:** Auto-deploys to Vercel on push to `main`; Docker build supported via `Dockerfile`.
+---
+
+## Deployment
+
+- **Vercel:** Deploys on push to `main`.
+- **Docker:**
+
+```bash
+docker build --build-arg VITE_API_URL=https://api.example.com/api -t glowup-frontend .
+docker run -p 3000:3000 glowup-frontend
+```
+
+---
+
+© 2026 Ngo Tan Thanh. All rights reserved.
