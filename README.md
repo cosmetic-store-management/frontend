@@ -1,59 +1,53 @@
 # GlowUp Cosmetics — Frontend
 
-Omnichannel storefront, customer portal, POS, and admin dashboard for **GlowUp Cosmetics**.
+Omnichannel web client for **GlowUp Cosmetics**, unifying customer storefront, account management, in-store POS checkout, and back-office administration in a single React Router v7 application.
 
 - **Live Demo:** https://glowup.chqv.tech
 - **Backend Repository:** https://github.com/cosmetic-store-management/backend
 
 ---
 
-## 1. Preview
+## 1. Product Snapshot
 
-> _Screenshots (Storefront · POS Checkout · Admin Dashboard) — add images under `public/images/` and link here._
-
----
-
-## 2. Key Highlights
-
-- **Omnichannel Experience:** Unified React Router v7 application serving public storefront, customer account, in-store POS checkout, and back-office admin.
-- **State & Data Synchronization:** Server-state caching and optimistic mutations via TanStack Query paired with lightweight Zustand stores for cart and favorites.
-- **Form & Schema Safety:** End-to-end form validation with React Hook Form + Zod and strict TypeScript type generation (`react-router typegen`).
-- **Code Quality Guardrails:** Automated checks for linting (`oxlint`), dependency boundaries (`dependency-cruiser`), duplication (`jscpd`), and dead code (`knip`).
+> _Recommended visuals: Storefront · POS Checkout · Admin Dashboard (`public/images/`)._
 
 ---
 
-## 3. Tech Stack & Project Structure
+## 2. Key Engineering Decisions
 
-| Layer | Technology |
-| :--- | :--- |
-| Framework | React 19, React Router v7, Vite 7 |
-| Styling & UI | Tailwind CSS v4, Radix UI (shadcn/ui), Framer Motion |
-| State & Forms | TanStack Query, Zustand, React Hook Form, Zod |
-| Testing & QA | Vitest, Playwright, Oxlint, Knip |
+### Unified Omnichannel App vs. Separate Frontends
+- **Problem:** Maintaining separate repositories for Storefront, POS, and Admin duplicates API clients, auth flows, pricing/cart types, and UI primitives.
+- **Approach:** Organize domain modules under `app/public/`, `app/admin/`, and `app/auth/` sharing `app/components/` and `app/lib/`, with route-level code splitting via React Router v7.
+- **Trade-off:** Slightly larger repo scope, mitigated by strict dependency boundaries enforced with `dependency-cruiser`.
+
+### Server State vs. Client State Separation
+- **Problem:** Mixing remote API cache with local UI state leads to stale inventory/order views and brittle manual cache invalidation.
+- **Approach:** Use **TanStack Query** exclusively for server state (catalog, orders, reports) with targeted query invalidation, and **Zustand** strictly for ephemeral client state (cart, favorites, auth session).
+- **Trade-off:** Requires discipline on query key design, but eliminates redundant state syncing.
+
+### Build-Time Type Safety & Quality Guardrails
+- **Problem:** Untyped route params, dead code, and accidental cross-module imports silently accumulate as features grow.
+- **Approach:** Combine `react-router typegen`, Zod form validation (`react-hook-form`), `oxlint`, `knip`, and `dependency-cruiser` under `config/` and `npm run verify:ci`.
+- **Trade-off:** Stricter local/CI checks in exchange for predictable refactors.
+
+---
+
+## 3. Tech Stack & Module Boundaries
+
+- **Core:** React 19 · React Router v7 · Vite 7 · TypeScript
+- **UI & State:** Tailwind CSS v4 · Radix UI (shadcn/ui) · TanStack Query · Zustand · Zod
 
 ```text
-frontend/
-├── app/
-│   ├── admin/              # Admin management modules (catalog, orders, inventory, POS, reports)
-│   ├── auth/               # Authentication & role-based access
-│   ├── components/         # Shared UI primitives
-│   ├── hooks/              # Reusable hooks
-│   ├── lib/                # API client, SEO & utilities
-│   ├── public/             # Customer storefront & checkout
-│   ├── routes/             # React Router v7 route entrypoints
-│   └── store/              # Global client state (Zustand)
-├── config/                 # Quality & test configs (oxlint, depcruise, jscpd, knip, playwright)
-├── public/                 # Static assets
-├── Dockerfile
-├── package.json
-├── react-router.config.ts
-├── tsconfig.json
-└── vite.config.ts
+app/public/      -> Storefront & customer checkout
+app/admin/       -> Catalog, inventory, orders, POS & reports
+app/auth/        -> Login, registration & role guards
+app/components/  -> Shared UI primitives
+config/          -> Oxlint, dependency-cruiser, jscpd, knip, Playwright
 ```
 
 ---
 
-## 4. Quick Start
+## 4. Run & Verify
 
 ```bash
 npm ci
@@ -61,30 +55,15 @@ cp .env.example .env
 npm run dev
 ```
 
-### Environment Variables
-
-| Variable | Purpose |
+| Variable | Description |
 | :--- | :--- |
 | `VITE_API_URL` | Backend API base URL (build-time, e.g. `https://glowup-api.chqv.tech/api`) |
-| `VITE_DEV_API_TARGET` | Local Vite dev proxy target for `/api` (default `http://localhost:3001`) |
-
-### Common Scripts
+| `VITE_DEV_API_TARGET` | Local Vite proxy target for `/api` (default `http://localhost:3001`) |
 
 ```bash
-npm run typecheck         # Route typegen + TypeScript check
-npm run verify:quick      # Oxlint + typecheck
-npm run test:unit         # Vitest unit tests
-npm run build             # Production build
+npm run verify:quick   # Oxlint + route typegen + TypeScript check
+npm run test:unit      # Vitest unit tests
+npm run build          # Production build
 ```
 
----
-
-## 5. Deployment
-
-- **Vercel:** Auto-deploys on push to `main`.
-- **Docker:**
-
-```bash
-docker build --build-arg VITE_API_URL=https://glowup-api.chqv.tech/api -t glowup-frontend .
-docker run -p 3000:3000 glowup-frontend
-```
+- **Deployment:** Auto-deploys to Vercel on push to `main`; Docker build supported via `Dockerfile`.
