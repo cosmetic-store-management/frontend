@@ -19,16 +19,13 @@ import {
 import { Link } from "react-router";
 import { toast } from "@/lib/toast";
 
-const ORDER_STATUS_TABS = [
-  { key: "all", label: "All" },
-  { key: "pending", label: "Pending" },
-  { key: "processing", label: "Processing" },
-  { key: "shipping", label: "Shipping" },
-  { key: "delivery_failed", label: "Delivery failed" },
-  { key: "completed", label: "Completed" },
-  { key: "cancelled", label: "Cancelled" },
-  { key: "return_pending", label: "Return Requested" },
-  { key: "returned", label: "Returned" },
+const ORDER_STATUS_TABS: Array<{ key: string; label: string; statuses: string[] }> = [
+  { key: "all", label: "All", statuses: [] },
+  { key: "pending", label: "Pending", statuses: ["pending"] },
+  { key: "shipping", label: "Shipping", statuses: ["processing", "shipping", "delivery_failed"] },
+  { key: "completed", label: "Completed", statuses: ["completed"] },
+  { key: "cancelled", label: "Cancelled", statuses: ["cancelled"] },
+  { key: "returns", label: "Returns", statuses: ["return_pending", "returned"] },
 ];
 
 const STATUS_META: Record<
@@ -99,10 +96,11 @@ export function OrdersPage() {
   const [returnQuantities, setReturnQuantities] = useState<Record<string, number>>({});
   const returnMutation = useRequestReturnOrder();
 
+  const activeTab = ORDER_STATUS_TABS.find((t) => t.key === statusTab);
   const filtered =
-    statusTab === "all"
+    statusTab === "all" || !activeTab
       ? orders
-      : orders.filter((o: any) => o.orderStatus === statusTab);
+      : orders.filter((o: any) => activeTab.statuses.includes(o.orderStatus));
 
   const toggle = (id: string) =>
     setExpandedId((prev) => (prev === id ? null : id));
@@ -170,7 +168,7 @@ export function OrdersPage() {
           >
             {tab.label}
             {tab.key !== "all" &&
-              orders.filter((o: any) => o.orderStatus === tab.key).length >
+              orders.filter((o: any) => tab.statuses.includes(o.orderStatus)).length >
               0 && (
                 <span
                   className={`shrink-0 inline-flex items-center justify-center w-4.5 h-4.5 text-[10px] font-bold rounded-full ${statusTab === tab.key
@@ -178,7 +176,7 @@ export function OrdersPage() {
                       : "bg-border/70 text-ink-muted"
                     }`}
                 >
-                  {orders.filter((o: any) => o.orderStatus === tab.key).length}
+                  {orders.filter((o: any) => tab.statuses.includes(o.orderStatus)).length}
                 </span>
               )}
           </button>

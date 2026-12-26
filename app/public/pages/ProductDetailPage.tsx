@@ -116,11 +116,6 @@ export function ProductDetailPage() {
   const handleToggleFavorite = () => {
     if (!isLoggedIn) {
       toggleLocalFavorite(product.id);
-      toast.success(
-        localFavorites.includes(product.id)
-          ? "Removed from wishlist"
-          : "Added to wishlist"
-      );
       return;
     }
     toggleFavoriteMutation.mutate(product.id);
@@ -147,7 +142,6 @@ export function ProductDetailPage() {
       stock: selectedVariant.stock ?? 999,
       slug: product.slug,
     });
-    toast.success("Added to cart!");
   };
 
   const handleBuyNow = () => {

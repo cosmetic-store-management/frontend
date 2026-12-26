@@ -126,11 +126,6 @@ export function ProductCard({
     e.stopPropagation();
     if (!isLoggedIn) {
       toggleLocalFavorite(product.id || product._id);
-      toast.success(
-        !isLocalFavorite
-          ? "Added to wishlist"
-          : "Removed from wishlist"
-      );
       return;
     }
     toggleFavoriteMutation.mutate(product.id || product._id);

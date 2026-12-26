@@ -46,7 +46,6 @@ export function CartPage() {
         subtotal,
       });
       applyVoucher(res.result?.voucherCode, res.result?.discountAmount);
-      toast.success(res.message || "Voucher applied!");
       setVoucherInput("");
     } catch (err: any) {
       toast.error(err.response?.data?.message || "Invalid voucher code");
@@ -396,7 +395,6 @@ export function CartPage() {
                   res.result?.voucherCode,
                   res.result?.discountAmount,
                 );
-                toast.success("Voucher applied!");
                 setVoucherInput("");
               },
               onError: (err: any) => {

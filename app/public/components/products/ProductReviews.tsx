@@ -408,12 +408,7 @@ export function ProductReviews({ product }: ProductReviewsProps) {
               
                                                     You have already reviewed this product
                                                   </span>
-          ) : (
-            <span className="text-[12px] text-danger mt-1">
-              
-                                                        Purchase the product to enable review
-                                                      </span>
-          )}
+          ) : null}
           {reviews.length === 0 && eligibility?.canReview && (
             <span
               className="text-[13px] text-blue-500 cursor-pointer hover:underline mt-2"

@@ -495,7 +495,7 @@ export function CheckoutPage() {
                 Order Summary
               </h2>
               <span className="text-xs text-ink-muted bg-surface-soft px-2 py-0.5 rounded-sm">
-                {items.length} item(s)
+                {items.length} {items.length === 1 ? "item" : "items"}
               </span>
             </div>
 
@@ -603,7 +603,7 @@ export function CheckoutPage() {
               <div className="pt-2 border-t border-border/60">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-semibold text-ink">
-                    GlowUp Points
+                    Points
                   </span>
                   <span className="text-[11px] text-ink-muted">
                     Available:{" "}

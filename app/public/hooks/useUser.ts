@@ -250,7 +250,6 @@ export function useRemoveViewed() {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["recentlyViewed"] });
-      toast.success("Product removed from history");
     },
   });
 }

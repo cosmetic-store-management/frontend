@@ -1,15 +1,40 @@
 import { Link } from "react-router";
 import {
-  Facebook,
   Instagram,
   MapPin,
   Phone,
   Mail,
   Youtube,
-  MessageCircle,
   Music2,
 } from "lucide-react";
+import { toast } from "sonner";
 import { useSetting } from "@/public/hooks/useSetting";
+
+function ZaloIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 48 48"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M24 4C12.95 4 4 12.16 4 22.22c0 5.66 2.83 10.72 7.28 14.07L9.5 43.2a.8.8 0 0 0 1.13.92l7.52-3.48c1.85.5 3.81.78 5.85.78 11.05 0 20-8.16 20-18.22S35.05 4 24 4Zm-7.6 24.4h-6.1a1.1 1.1 0 0 1-.88-1.76l5.45-7.34h-4.77a1.1 1.1 0 1 1 0-2.2h6.8a1.1 1.1 0 0 1 .88 1.76l-5.45 7.34h4.07a1.1 1.1 0 1 1 0 2.2Zm6.9 0h-1.9v-.78a3.1 3.1 0 0 1-2.25.98 3.65 3.65 0 0 1 0-7.3 3.1 3.1 0 0 1 2.25.98v-.78h1.9v6.9Zm3.7 0h-1.9V17.1h1.9v11.3Zm5.15.2a3.65 3.65 0 1 1 0-7.3 3.65 3.65 0 0 1 0 7.3Zm-12.6-5.4a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5Zm12.6 0a1.75 1.75 0 1 0 0 3.5 1.75 1.75 0 0 0 0-3.5Z" />
+    </svg>
+  );
+}
+
+function MessengerIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M12 2C6.477 2 2 6.145 2 11.259c0 2.913 1.454 5.512 3.726 7.21V22l3.405-1.869c.909.252 1.871.388 2.869.388 5.523 0 10-4.145 10-9.26C22 6.145 17.523 2 12 2Zm1.003 12.466-2.548-2.718-4.97 2.718 5.467-5.802 2.61 2.718 4.908-2.718-5.467 5.802Z" />
+    </svg>
+  );
+}
 
 export default function Footer() {
   const { settings } = useSetting();
@@ -207,30 +232,147 @@ export default function Footer() {
             >
               FOLLOW US
             </h3>
-            <div className="flex items-center gap-2.5">
-              {settings.facebookUrl && (
+            <div className="flex items-center flex-wrap gap-2.5">
+              {/* Zalo OA */}
+              {settings.zaloUrl ? (
                 <a
-                  href={settings.facebookUrl}
+                  href={settings.zaloUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-sm flex items-center justify-center text-white transition-all duration-200 hover:scale-110"
+                  title="Zalo OA"
+                  aria-label="Zalo OA"
+                  className="group relative w-9 h-9 rounded-sm flex items-center justify-center text-white transition-all duration-200 hover:scale-110"
                   style={{ background: "hsl(345, 12%, 16%)" }}
                   onMouseEnter={(e) =>
-                    (e.currentTarget.style.background = "#1877F2")
+                    (e.currentTarget.style.background = "#0068FF")
                   }
                   onMouseLeave={(e) =>
                     (e.currentTarget.style.background = "hsl(345, 12%, 16%)")
                   }
                 >
-                  <Facebook className="w-4 h-4" />
+                  <ZaloIcon className="w-4 h-4" />
+                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[11px] text-white opacity-0 transition-opacity group-hover:opacity-100">
+                    Zalo OA
+                  </span>
                 </a>
+              ) : (
+                <button
+                  type="button"
+                  title="Zalo OA"
+                  aria-label="Zalo OA"
+                  onClick={() => toast.info("Zalo OA is coming soon!")}
+                  className="group relative w-9 h-9 rounded-sm flex items-center justify-center text-white transition-all duration-200 hover:scale-110 cursor-pointer"
+                  style={{ background: "hsl(345, 12%, 16%)" }}
+                  onMouseEnter={(e) =>
+                    (e.currentTarget.style.background = "#0068FF")
+                  }
+                  onMouseLeave={(e) =>
+                    (e.currentTarget.style.background = "hsl(345, 12%, 16%)")
+                  }
+                >
+                  <ZaloIcon className="w-4 h-4" />
+                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[11px] text-white opacity-0 transition-opacity group-hover:opacity-100">
+                    Zalo OA
+                  </span>
+                </button>
               )}
+
+              {/* Facebook Messenger */}
+              {settings.facebookUrl ? (
+                <a
+                  href={settings.facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Facebook Messenger"
+                  aria-label="Facebook Messenger"
+                  className="group relative w-9 h-9 rounded-sm flex items-center justify-center text-white transition-all duration-200 hover:scale-110"
+                  style={{ background: "hsl(345, 12%, 16%)" }}
+                  onMouseEnter={(e) =>
+                    (e.currentTarget.style.background = "#0084FF")
+                  }
+                  onMouseLeave={(e) =>
+                    (e.currentTarget.style.background = "hsl(345, 12%, 16%)")
+                  }
+                >
+                  <MessengerIcon className="w-4 h-4" />
+                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[11px] text-white opacity-0 transition-opacity group-hover:opacity-100">
+                    Facebook Messenger
+                  </span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  title="Facebook Messenger"
+                  aria-label="Facebook Messenger"
+                  onClick={() =>
+                    toast.info("Facebook Messenger is coming soon!")
+                  }
+                  className="group relative w-9 h-9 rounded-sm flex items-center justify-center text-white transition-all duration-200 hover:scale-110 cursor-pointer"
+                  style={{ background: "hsl(345, 12%, 16%)" }}
+                  onMouseEnter={(e) =>
+                    (e.currentTarget.style.background = "#0084FF")
+                  }
+                  onMouseLeave={(e) =>
+                    (e.currentTarget.style.background = "hsl(345, 12%, 16%)")
+                  }
+                >
+                  <MessengerIcon className="w-4 h-4" />
+                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[11px] text-white opacity-0 transition-opacity group-hover:opacity-100">
+                    Facebook Messenger
+                  </span>
+                </button>
+              )}
+
+              {/* Hotline */}
+              {settings.phone ? (
+                <a
+                  href={`tel:${settings.phone.replace(/\s+/g, "")}`}
+                  title={`Hotline: ${settings.phone}`}
+                  aria-label="Hotline"
+                  className="group relative w-9 h-9 rounded-sm flex items-center justify-center text-white transition-all duration-200 hover:scale-110"
+                  style={{ background: "hsl(345, 12%, 16%)" }}
+                  onMouseEnter={(e) =>
+                    (e.currentTarget.style.background = "hsl(352, 72%, 52%)")
+                  }
+                  onMouseLeave={(e) =>
+                    (e.currentTarget.style.background = "hsl(345, 12%, 16%)")
+                  }
+                >
+                  <Phone className="w-4 h-4" />
+                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[11px] text-white opacity-0 transition-opacity group-hover:opacity-100">
+                    Hotline: {settings.phone}
+                  </span>
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  title="Hotline"
+                  aria-label="Hotline"
+                  onClick={() => toast.info("Hotline support is coming soon!")}
+                  className="group relative w-9 h-9 rounded-sm flex items-center justify-center text-white transition-all duration-200 hover:scale-110 cursor-pointer"
+                  style={{ background: "hsl(345, 12%, 16%)" }}
+                  onMouseEnter={(e) =>
+                    (e.currentTarget.style.background = "hsl(352, 72%, 52%)")
+                  }
+                  onMouseLeave={(e) =>
+                    (e.currentTarget.style.background = "hsl(345, 12%, 16%)")
+                  }
+                >
+                  <Phone className="w-4 h-4" />
+                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[11px] text-white opacity-0 transition-opacity group-hover:opacity-100">
+                    Hotline
+                  </span>
+                </button>
+              )}
+
               {settings.instagramUrl && (
                 <a
                   href={settings.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-sm flex items-center justify-center text-white transition-all duration-200 hover:scale-110"
+                  title="Instagram"
+                  aria-label="Instagram"
+                  className="group relative w-9 h-9 rounded-sm flex items-center justify-center text-white transition-all duration-200 hover:scale-110"
                   style={{ background: "hsl(345, 12%, 16%)" }}
                   onMouseEnter={(e) =>
                     (e.currentTarget.style.background = "#E4405F")
@@ -240,6 +382,9 @@ export default function Footer() {
                   }
                 >
                   <Instagram className="w-4 h-4" />
+                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[11px] text-white opacity-0 transition-opacity group-hover:opacity-100">
+                    Instagram
+                  </span>
                 </a>
               )}
               {settings.tiktokUrl && (
@@ -247,7 +392,9 @@ export default function Footer() {
                   href={settings.tiktokUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-sm flex items-center justify-center text-white transition-all duration-200 hover:scale-110"
+                  title="TikTok"
+                  aria-label="TikTok"
+                  className="group relative w-9 h-9 rounded-sm flex items-center justify-center text-white transition-all duration-200 hover:scale-110"
                   style={{ background: "hsl(345, 12%, 16%)" }}
                   onMouseEnter={(e) =>
                     (e.currentTarget.style.background = "hsl(345, 80%, 30%)")
@@ -257,6 +404,9 @@ export default function Footer() {
                   }
                 >
                   <Music2 className="w-4 h-4" />
+                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[11px] text-white opacity-0 transition-opacity group-hover:opacity-100">
+                    TikTok
+                  </span>
                 </a>
               )}
               {settings.youtubeUrl && (
@@ -264,7 +414,9 @@ export default function Footer() {
                   href={settings.youtubeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-sm flex items-center justify-center text-white transition-all duration-200 hover:scale-110"
+                  title="YouTube"
+                  aria-label="YouTube"
+                  className="group relative w-9 h-9 rounded-sm flex items-center justify-center text-white transition-all duration-200 hover:scale-110"
                   style={{ background: "hsl(345, 12%, 16%)" }}
                   onMouseEnter={(e) =>
                     (e.currentTarget.style.background = "#FF0000")
@@ -274,23 +426,9 @@ export default function Footer() {
                   }
                 >
                   <Youtube className="w-4 h-4" />
-                </a>
-              )}
-              {settings.zaloUrl && (
-                <a
-                  href={settings.zaloUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 rounded-sm flex items-center justify-center text-white transition-all duration-200 hover:scale-110"
-                  style={{ background: "hsl(345, 12%, 16%)" }}
-                  onMouseEnter={(e) =>
-                    (e.currentTarget.style.background = "#0068FF")
-                  }
-                  onMouseLeave={(e) =>
-                    (e.currentTarget.style.background = "hsl(345, 12%, 16%)")
-                  }
-                >
-                  <MessageCircle className="w-4 h-4" />
+                  <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded bg-black/90 px-2 py-1 text-[11px] text-white opacity-0 transition-opacity group-hover:opacity-100">
+                    YouTube
+                  </span>
                 </a>
               )}
             </div>
