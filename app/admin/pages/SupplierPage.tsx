@@ -373,7 +373,7 @@ export function SupplierPage() {
         onSecondaryAction={() => setIsFormOpen(false)}
         isLoading={createMutation.isPending || updateMutation.isPending}
       >
-        <form onSubmit={handleSubmit(onSubmitForm)} className="space-y-6 text-left">
+        <form onSubmit={handleSubmit(onSubmitForm)} className="space-y-4 text-left">
           {/* Section: Company Information */}
           <div className="space-y-4">
             

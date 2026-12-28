@@ -143,7 +143,7 @@ export default function OrderDetail({
       {!initialOpenPOSReturn ? (
         <DialogContent className="max-w-5xl p-0 gap-0 overflow-hidden sm:rounded-sm flex flex-col max-h-[90vh]">
           {/* Header */}
-          <DialogHeader className="px-6 py-4 border-b border-border bg-surface shrink-0">
+          <DialogHeader className="px-6 pt-6 pb-4 bg-surface shrink-0">
             <DialogTitle className="text-xl font-bold text-ink pr-6">
               Order Detail
             </DialogTitle>
@@ -432,7 +432,7 @@ export default function OrderDetail({
             </div>
           </div>
 
-          <DialogFooter className="px-6 py-4 border-t border-border bg-surface shrink-0 sm:justify-end gap-2 flex-wrap">
+          <DialogFooter className="px-6 pt-4 pb-6 bg-surface shrink-0 sm:justify-end gap-2 flex-wrap">
             {order.orderStatus === "return_pending" &&
               onApproveReturn &&
               onRejectReturn && (
@@ -721,7 +721,7 @@ export default function OrderDetail({
               </div>
             </div>
           </div>
-          <DialogFooter className="px-6 py-4 border-t border-surface-muted bg-surface sm:justify-end gap-3 flex-row items-center">
+          <DialogFooter className="px-6 pt-4 pb-6 bg-surface sm:justify-end gap-3 flex-row items-center">
             <Button
               type="button"
               variant="outline"

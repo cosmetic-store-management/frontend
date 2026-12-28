@@ -746,8 +746,8 @@ export function ProductReviews({ product }: ProductReviewsProps) {
 
       {/* Review Write Modal */}
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
-        <DialogContent className="max-w-3xl p-0 bg-surface sm:rounded-sm border-border shadow-ui-card flex flex-col max-h-[90vh] overflow-hidden">
-          <DialogHeader className="px-6 py-4 border-b border-border bg-surface flex flex-row items-center justify-between shrink-0">
+        <DialogContent className="max-w-3xl p-0 gap-0 bg-surface sm:rounded-sm border-border shadow-ui-card flex flex-col max-h-[90vh] overflow-hidden">
+          <DialogHeader className="px-6 pt-6 pb-4 bg-surface flex flex-row items-center justify-between shrink-0">
             <DialogTitle className="text-lg font-bold text-ink">
               Review product
             </DialogTitle>
@@ -886,7 +886,7 @@ export function ProductReviews({ product }: ProductReviewsProps) {
               </div>
             </div>
 
-            <DialogFooter className="px-6 py-5 border-t border-border bg-surface flex gap-4 sm:justify-end shrink-0">
+            <DialogFooter className="px-6 pt-4 pb-6 bg-surface flex gap-3 sm:justify-end shrink-0">
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}

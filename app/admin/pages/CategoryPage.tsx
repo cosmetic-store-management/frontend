@@ -544,7 +544,7 @@ export function CategoryPage() {
         onOpenChange={(o) => !o && setIsFormOpen(false)}
       >
         <DialogContent className="max-w-4xl w-[95vw] max-h-[90vh] md:h-[80vh] flex flex-col p-0 gap-0 overflow-hidden sm:rounded-sm bg-surface shadow-ui-card border-border">
-          <DialogHeader className="px-6 py-4 border-b border-border bg-surface shrink-0">
+          <DialogHeader className="px-6 pt-6 pb-4 bg-surface shrink-0">
             <DialogTitle className="text-xl font-bold text-ink">
               {editing ? "Edit Category" : "Add New Category"}
             </DialogTitle>
@@ -790,7 +790,7 @@ export function CategoryPage() {
                 </div>
               </div>
             </div>
-            <DialogFooter className="px-6 py-4 border-t border-border bg-surface shrink-0">
+            <DialogFooter className="px-6 pt-4 pb-6 bg-surface shrink-0">
               <Button
                 type="button"
                 variant="outline"

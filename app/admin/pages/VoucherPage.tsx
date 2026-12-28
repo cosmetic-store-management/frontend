@@ -436,8 +436,8 @@ export function VoucherPage() {
       )}
 
       <Dialog open={isFormOpen} onOpenChange={setIsFormOpen}>
-        <DialogContent className="max-w-2xl w-[95vw] max-h-[90vh] flex flex-col p-0 overflow-hidden sm:rounded-sm bg-surface shadow-ui-card border-border">
-          <DialogHeader className="px-6 py-4 border-b border-border bg-surface shrink-0">
+        <DialogContent className="max-w-2xl w-[95vw] max-h-[90vh] flex flex-col p-0 gap-0 overflow-hidden sm:rounded-sm bg-surface shadow-ui-card border-border">
+          <DialogHeader className="px-6 pt-6 pb-4 bg-surface shrink-0">
             <DialogTitle className="text-xl font-bold text-ink">
               {editing ? "Edit Voucher" : "Create Voucher"}
             </DialogTitle>
@@ -722,7 +722,7 @@ export function VoucherPage() {
               </div>
             </div>
 
-            <DialogFooter className="px-6 py-4 border-t border-border bg-surface shrink-0">
+            <DialogFooter className="px-6 pt-4 pb-6 bg-surface shrink-0">
               <Button
                 type="button"
                 variant="outline"

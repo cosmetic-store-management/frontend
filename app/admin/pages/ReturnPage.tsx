@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Check, PackageCheck, RefreshCw, RotateCcw, X } from "lucide-react";
+import { Check, PackageCheck, RefreshCw, RotateCcw, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -23,11 +23,11 @@ import {
 import { toast } from "@/lib/toast";
 
 const STATUS_BADGE: Record<ReturnStatus, { label: string; className: string }> = {
-  pending: { label: "Chờ duyệt", className: "bg-warning/10 text-warning" },
-  approved: { label: "Đã duyệt", className: "bg-info/10 text-info" },
-  received: { label: "Đã nhận hàng", className: "bg-indigo-100 text-indigo-700" },
-  refunded: { label: "Đã hoàn tiền", className: "bg-success/10 text-success" },
-  rejected: { label: "Từ chối", className: "bg-danger/10 text-danger" },
+  pending: { label: "Pending", className: "bg-warning/10 text-warning" },
+  approved: { label: "Approved", className: "bg-info/10 text-info" },
+  received: { label: "Received", className: "bg-indigo-100 text-indigo-700" },
+  refunded: { label: "Refunded", className: "bg-success/10 text-success" },
+  rejected: { label: "Rejected", className: "bg-danger/10 text-danger" },
 };
 
 export function ReturnPage() {
@@ -99,61 +99,77 @@ export function ReturnPage() {
   return (
     <div className="space-y-6">
       <PageHeader
-        title="Đổi trả & Hoàn tiền (RMA)"
-        description="Quản lý yêu cầu đổi trả từng phần, hoàn kho đúng lô FEFO và hoàn tiền giao dịch."
+        title="Returns & Refunds"
+        description="Manage return requests, FEFO batch restocking, and refunds."
+        filters={
+          <div className="flex flex-wrap items-center gap-3 w-full">
+            <div className="group relative w-full sm:w-80">
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground transition-colors group-focus-within:text-brand" />
+              <Input
+                placeholder="Search by order code..."
+                value={orderCode}
+                onChange={(e) => {
+                  setOrderCode(e.target.value);
+                  setPage(1);
+                }}
+                className="h-10 border-border bg-surface pl-9 pr-9 text-sm text-ink placeholder:text-ink-muted focus-visible:border-brand focus-visible:ring-brand/20"
+              />
+              {orderCode && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOrderCode("");
+                    setPage(1);
+                  }}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  <X className="size-4" />
+                </button>
+              )}
+            </div>
+            <Select
+              value={statusFilter || "all"}
+              onValueChange={(val) => {
+                setStatusFilter(val === "all" ? "" : val);
+                setPage(1);
+              }}
+            >
+              <SelectTrigger className="h-10 w-[180px] rounded-sm border-border bg-surface text-xs text-ink-muted">
+                <SelectValue placeholder="All statuses" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All statuses</SelectItem>
+                <SelectItem value="pending">Pending</SelectItem>
+                <SelectItem value="approved">Approved</SelectItem>
+                <SelectItem value="received">Received</SelectItem>
+                <SelectItem value="refunded">Refunded</SelectItem>
+                <SelectItem value="rejected">Rejected</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        }
       />
-
-      <div className="flex flex-wrap items-center gap-3 bg-surface border border-border rounded-sm p-4">
-        <Input
-          placeholder="Tìm theo mã đơn hàng..."
-          value={orderCode}
-          onChange={(e) => {
-            setOrderCode(e.target.value);
-            setPage(1);
-          }}
-          className="max-w-xs"
-        />
-        <Select
-          value={statusFilter || "all"}
-          onValueChange={(val) => {
-            setStatusFilter(val === "all" ? "" : val);
-            setPage(1);
-          }}
-        >
-          <SelectTrigger className="w-[180px] bg-surface">
-            <SelectValue placeholder="Tất cả trạng thái" />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">Tất cả trạng thái</SelectItem>
-            <SelectItem value="pending">Chờ duyệt</SelectItem>
-            <SelectItem value="approved">Đã duyệt</SelectItem>
-            <SelectItem value="received">Đã nhận hàng</SelectItem>
-            <SelectItem value="refunded">Đã hoàn tiền</SelectItem>
-            <SelectItem value="rejected">Từ chối</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
 
       <div className="bg-surface border border-border rounded-sm overflow-x-auto">
         {isLoading ? (
           <div className="p-8 text-center text-sm text-ink-muted">
-            Đang tải danh sách yêu cầu đổi trả...
+            Loading return requests...
           </div>
         ) : items.length === 0 ? (
           <div className="p-8 text-center text-sm text-ink-muted flex flex-col items-center gap-2">
             <RotateCcw className="w-8 h-8 opacity-30" />
-            Chưa có yêu cầu đổi trả nào.
+            No return requests yet.
           </div>
         ) : (
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-border text-left text-xs text-ink-muted bg-surface-soft/40">
-                <th className="p-3">Mã RMA</th>
-                <th className="p-3">Kênh / Lý do</th>
-                <th className="p-3">Sản phẩm</th>
-                <th className="p-3 text-right">Hoàn tiền</th>
-                <th className="p-3">Trạng thái</th>
-                <th className="p-3 text-right">Thao tác</th>
+                <th className="p-3">RMA Code</th>
+                <th className="p-3">Channel / Reason</th>
+                <th className="p-3">Items</th>
+                <th className="p-3 text-right">Refund</th>
+                <th className="p-3">Status</th>
+                <th className="p-3 text-right">Actions</th>
               </tr>
             </thead>
             <tbody>

@@ -135,8 +135,8 @@ export function ProductSelectModal({
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-5xl w-[95vw] h-[90vh] flex flex-col p-0 overflow-hidden sm:rounded-sm bg-surface shadow-ui-card border-border">
-        <DialogHeader className="px-6 py-4 border-b border-border bg-surface shrink-0">
+      <DialogContent className="max-w-5xl w-[95vw] h-[90vh] flex flex-col p-0 gap-0 overflow-hidden sm:rounded-sm bg-surface shadow-ui-card border-border">
+        <DialogHeader className="px-6 pt-6 pb-4 bg-surface shrink-0">
           <DialogTitle className="text-xl font-bold text-ink">{"Select Product"}</DialogTitle>
           <DialogDescription className="text-sm text-ink-muted">{"Search and select the required products or variants."}</DialogDescription>
         </DialogHeader>
@@ -410,7 +410,7 @@ export function ProductSelectModal({
         </div>
 
         {/* Custom Footer */}
-        <DialogFooter className="px-6 py-4 border-t border-border bg-surface shrink-0 flex flex-col sm:flex-row items-center sm:justify-between justify-between gap-4">
+        <DialogFooter className="px-6 pt-4 pb-6 bg-surface shrink-0 flex flex-col sm:flex-row items-center sm:justify-between justify-between gap-4">
           <span className="text-sm text-ink-muted">
             Selected:{" "}
             <strong className="text-ink font-semibold">{localSelected.length}</strong>{" "}

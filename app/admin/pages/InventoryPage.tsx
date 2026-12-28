@@ -623,7 +623,7 @@ export function InventoryPage() {
         onOpenChange={(o) => !o && setSelectedReceipt(null)}
       >
         <DialogContent className="w-[95vw] max-w-[1360px] animate-scale-in text-left flex flex-col max-h-[85vh] overflow-hidden">
-          <DialogHeader className="shrink-0 border-b border-border pb-3">
+          <DialogHeader className="shrink-0 pb-2">
             <DialogTitle className="text-base font-bold text-ink">
               Goods Detail
             </DialogTitle>
@@ -729,7 +729,7 @@ export function InventoryPage() {
               </div>
             </div>
           )}
-          <DialogFooter className="shrink-0 pt-3 border-t border-border mt-1">
+          <DialogFooter className="shrink-0 pt-2">
             <Button variant="outline" className="border-border hover:bg-surface-soft text-ink" onClick={() => setSelectedReceipt(null)}>
               Close
             </Button>

@@ -305,14 +305,9 @@ export function DashboardPage() {
         {/* Recent Orders */}
         <div className="lg:col-span-2 bg-card border border-border rounded-sm overflow-hidden flex flex-col">
           <div className="flex items-center justify-between px-5 py-4 border-b border-border">
-            <div>
-              <h2 className="text-sm font-semibold text-foreground">
-                Recent Orders
-              </h2>
-              <p className="text-xs text-muted-foreground mt-0.5">
-                Online &amp; in-store
-              </p>
-            </div>
+            <h2 className="text-sm font-semibold text-foreground">
+              Recent Orders
+            </h2>
           </div>
           <div className="overflow-x-auto flex-1">
             <table className="w-full text-left text-sm">
@@ -379,14 +374,9 @@ export function DashboardPage() {
           {/* Top Products */}
           <div className="bg-card border border-border rounded-sm overflow-hidden flex-1">
             <div className="flex items-center justify-between px-5 py-4 border-b border-border">
-              <div>
-                <h2 className="text-sm font-semibold text-foreground">
-                  Top Products
-                </h2>
-                <p className="text-xs text-muted-foreground mt-0.5">
-                  By units sold
-                </p>
-              </div>
+              <h2 className="text-sm font-semibold text-foreground">
+                Top Products
+              </h2>
             </div>
             <div className="px-5 py-4 space-y-4">
               {topProducts.length === 0 ? (

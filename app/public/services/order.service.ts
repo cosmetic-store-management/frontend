@@ -17,7 +17,11 @@ export interface CreateOrderPayload {
 }
 
 export function createOrder(payload: CreateOrderPayload) {
-  return apiClient.post<any>("/checkout", payload);
+  return apiClient.post<any>("/checkout", payload, {
+    headers: payload.idempotencyKey
+      ? { "Idempotency-Key": payload.idempotencyKey }
+      : undefined,
+  });
 }
 
 export function getOrderById(id: string) {

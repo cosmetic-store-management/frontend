@@ -190,13 +190,16 @@ export const apiClient = {
     return doRequest().then((res) => handleResponse<T>(res, doRequest));
   },
 
-  post<T>(path: string, body?: unknown): Promise<T> {
+  post<T>(path: string, body?: unknown, options?: { headers?: Record<string, string> }): Promise<T> {
     const url = buildUrl(path);
     const isFormData = body instanceof FormData;
     const doRequest = () =>
       fetch(url, {
         method: "POST",
-        headers: buildHeaders(!isFormData, isFormData),
+        headers: {
+          ...buildHeaders(!isFormData, isFormData),
+          ...options?.headers,
+        },
         body: isFormData
           ? (body as FormData)
           : body !== undefined
