@@ -600,7 +600,7 @@ export function BulkRestockModal({
 
         {/* Footer inside form to capture submit */}
         {/* Custom Footer */}
-        <div className="sticky bottom-0 -mx-6 -mb-6 mt-6 px-6 py-4 border-t border-surface-muted bg-surface/80 backdrop-blur-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="sticky bottom-0 -mx-6 -mb-2 mt-6 px-6 py-4 bg-surface/90 backdrop-blur-sm flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="text-left flex-1">
             <p className="text-xs text-ink-muted uppercase font-semibold">{"Total Amount"}</p>
             <p className="text-xl font-bold text-brand tabular-nums">

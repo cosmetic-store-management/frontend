@@ -60,7 +60,7 @@ export function ProductVoucherModal({
 
         {/* Details Card */}
         <div className="w-full bg-surface-soft rounded-sm p-4 mb-6 space-y-4">
-          <div className="flex items-center justify-between border-b border-border/50 pb-3">
+          <div className="flex items-center justify-between pb-3">
             <span className="text-xs font-bold text-ink-muted uppercase tracking-wider">
               Voucher Code
             </span>

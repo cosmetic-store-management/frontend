@@ -179,7 +179,7 @@ export function SupplierDetailModal({
         )}
 
         {/* Footer */}
-        <div className="flex justify-end gap-3 pt-4 border-t border-surface-muted mt-6">
+        <div className="flex justify-end gap-3 pt-4 mt-4">
           <Button
             type="button"
             variant="outline"

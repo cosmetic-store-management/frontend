@@ -211,16 +211,16 @@ export default function AdminSidebar({
   const sidebarContent = (
     <aside className="w-64 shrink-0 flex flex-col h-full z-20 border-r border-border bg-card">
       {/* ── Logo ── */}
-      <div className="px-5 py-5 border-b border-border flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <div className="px-4 py-3.5 flex items-center justify-between">
+        <div className="flex items-center gap-2.5">
           <img
             src="/logo.png"
             alt="GlowUp Logo"
-            className="w-11 h-11 object-contain rounded-full mix-blend-multiply"
+            className="w-8 h-8 object-contain rounded-full mix-blend-multiply"
           />
           <div>
             <p
-              className="font-bold text-xl tracking-wide text-ink leading-none notranslate"
+              className="font-bold text-lg tracking-wide text-ink leading-none notranslate"
               style={{
                 fontFamily:
                   "var(--font-display, 'Playfair Display', Georgia, serif)",
@@ -465,10 +465,10 @@ export default function AdminSidebar({
       </nav>
 
       {/* ── User Footer ── */}
-      <div className="border-t border-border p-3">
+      <div className="px-3 py-2">
         <button
           onClick={handleLogout}
-          className="flex w-full items-center gap-3 px-3 py-2 rounded-[3px] text-sm text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-all duration-200 font-medium"
+          className="flex w-full items-center gap-2.5 px-3 py-1.5 rounded-[3px] text-sm text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-all duration-200 font-medium"
         >
           <LogOut className="w-4 h-4" />
           Log Out
